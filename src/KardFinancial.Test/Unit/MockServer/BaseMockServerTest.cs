@@ -32,7 +32,13 @@ public class BaseMockServerTest
             """;
 
         Server
-            .Given(WireMock.RequestBuilders.Request.Create().WithPath("/v2/auth/token").UsingPost())
+            .Given(
+                WireMock
+                    .RequestBuilders.Request.Create()
+                    .WithPath("/v2/auth/token")
+                    .WithHeader("Content-Type", "application/json")
+                    .UsingPost()
+            )
             .RespondWith(
                 WireMock
                     .ResponseBuilders.Response.Create()

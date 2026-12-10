@@ -49,6 +49,7 @@ public record AuditUpdateAttributes : IJsonOnDeserialized
     /// <summary>
     /// Resolution Code - Enum. field is available when audit is status CLOSED.
     /// <list type="bullet">
+    ///
     ///   <item><description>`5001` : Transaction will be deleted</description></item>
     ///   <item><description>`5002` : Settlement amount will be adjusted</description></item>
     ///   <item><description>`5003` : Return amount will be adjusted</description></item>

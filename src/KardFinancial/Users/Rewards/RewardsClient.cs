@@ -22,7 +22,7 @@ public partial class RewardsClient : IRewardsClient
         CancellationToken cancellationToken = default
     )
     {
-        var _queryString = new KardFinancial.Core.QueryStringBuilder.Builder(capacity: 10)
+        var _queryString = new KardFinancial.Core.QueryStringBuilder.Builder(capacity: 12)
             .Add("page[size]", request.PageSize)
             .Add("page[after]", request.PageAfter)
             .Add("page[before]", request.PageBefore)
@@ -30,9 +30,11 @@ public partial class RewardsClient : IRewardsClient
             .Add("filter[purchaseChannel]", request.FilterPurchaseChannel)
             .Add("filter[category]", request.FilterCategory)
             .Add("filter[isTargeted]", request.FilterIsTargeted)
+            .Add("filter[hasInteracted]", request.FilterHasInteracted)
             .Add("sort", request.Sort)
             .Add("include", request.Include)
             .Add("supportedComponents", request.SupportedComponents)
+            .Add("includeWebViewLinks", request.IncludeWebViewLinks)
             .MergeAdditional(options?.AdditionalQueryParameters)
             .Build();
         var _headers = await new KardFinancial.Core.HeadersBuilder.Builder()
@@ -47,7 +49,7 @@ public partial class RewardsClient : IRewardsClient
                 {
                     Method = HttpMethod.Get,
                     Path = string.Format(
-                        "/v2/issuers/{0}/users/{1}/offers",
+                        "v2/issuers/{0}/users/{1}/offers",
                         ValueConvert.ToPathParameterString(organizationId),
                         ValueConvert.ToPathParameterString(userId)
                     ),
@@ -95,20 +97,22 @@ public partial class RewardsClient : IRewardsClient
             {
                 switch (response.StatusCode)
                 {
-                    case 500:
-                        throw new InternalServerError(
-                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
-                        );
                     case 400:
-                        throw new InvalidRequest(
-                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
-                        );
-                    case 404:
-                        throw new DoesNotExistError(
+                        throw new BadRequestError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                     case 401:
                         throw new UnauthorizedError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
+                    case 404:
+                        throw new NotFoundError(JsonUtils.Deserialize<ErrorResponse>(responseBody));
+                    case 429:
+                        throw new TooManyRequestsError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
+                    case 500:
+                        throw new InternalServerError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                 }
@@ -136,9 +140,10 @@ public partial class RewardsClient : IRewardsClient
         CancellationToken cancellationToken = default
     )
     {
-        var _queryString = new KardFinancial.Core.QueryStringBuilder.Builder(capacity: 2)
+        var _queryString = new KardFinancial.Core.QueryStringBuilder.Builder(capacity: 3)
             .Add("include", request.Include)
             .Add("supportedComponents", request.SupportedComponents)
+            .Add("includeWebViewLinks", request.IncludeWebViewLinks)
             .MergeAdditional(options?.AdditionalQueryParameters)
             .Build();
         var _headers = await new KardFinancial.Core.HeadersBuilder.Builder()
@@ -153,7 +158,7 @@ public partial class RewardsClient : IRewardsClient
                 {
                     Method = HttpMethod.Get,
                     Path = string.Format(
-                        "/v2/issuers/{0}/users/{1}/placements/{2}/content",
+                        "v2/issuers/{0}/users/{1}/placements/{2}/content",
                         ValueConvert.ToPathParameterString(organizationId),
                         ValueConvert.ToPathParameterString(userId),
                         ValueConvert.ToPathParameterString(placementId)
@@ -204,20 +209,22 @@ public partial class RewardsClient : IRewardsClient
             {
                 switch (response.StatusCode)
                 {
-                    case 500:
-                        throw new InternalServerError(
-                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
-                        );
                     case 400:
-                        throw new InvalidRequest(
-                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
-                        );
-                    case 404:
-                        throw new DoesNotExistError(
+                        throw new BadRequestError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                     case 401:
                         throw new UnauthorizedError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
+                    case 404:
+                        throw new NotFoundError(JsonUtils.Deserialize<ErrorResponse>(responseBody));
+                    case 429:
+                        throw new TooManyRequestsError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
+                    case 500:
+                        throw new InternalServerError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                 }
@@ -242,7 +249,7 @@ public partial class RewardsClient : IRewardsClient
         CancellationToken cancellationToken = default
     )
     {
-        var _queryString = new KardFinancial.Core.QueryStringBuilder.Builder(capacity: 14)
+        var _queryString = new KardFinancial.Core.QueryStringBuilder.Builder(capacity: 15)
             .Add("page[size]", request.PageSize)
             .Add("page[after]", request.PageAfter)
             .Add("page[before]", request.PageBefore)
@@ -257,6 +264,7 @@ public partial class RewardsClient : IRewardsClient
             .Add("sort", request.Sort)
             .Add("include", request.Include)
             .Add("supportedComponents", request.SupportedComponents)
+            .Add("includeWebViewLinks", request.IncludeWebViewLinks)
             .MergeAdditional(options?.AdditionalQueryParameters)
             .Build();
         var _headers = await new KardFinancial.Core.HeadersBuilder.Builder()
@@ -271,7 +279,7 @@ public partial class RewardsClient : IRewardsClient
                 {
                     Method = HttpMethod.Get,
                     Path = string.Format(
-                        "/v2/issuers/{0}/users/{1}/locations",
+                        "v2/issuers/{0}/users/{1}/locations",
                         ValueConvert.ToPathParameterString(organizationId),
                         ValueConvert.ToPathParameterString(userId)
                     ),
@@ -319,20 +327,22 @@ public partial class RewardsClient : IRewardsClient
             {
                 switch (response.StatusCode)
                 {
-                    case 500:
-                        throw new InternalServerError(
-                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
-                        );
                     case 400:
-                        throw new InvalidRequest(
-                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
-                        );
-                    case 404:
-                        throw new DoesNotExistError(
+                        throw new BadRequestError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                     case 401:
                         throw new UnauthorizedError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
+                    case 404:
+                        throw new NotFoundError(JsonUtils.Deserialize<ErrorResponse>(responseBody));
+                    case 429:
+                        throw new TooManyRequestsError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
+                    case 500:
+                        throw new InternalServerError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                 }

@@ -88,20 +88,22 @@ public partial class FilesClient : IFilesClient
             {
                 switch (response.StatusCode)
                 {
-                    case 403:
-                        throw new ForbiddenError(
-                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
-                        );
-                    case 500:
-                        throw new InternalServerError(
-                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
-                        );
                     case 400:
-                        throw new InvalidRequest(
+                        throw new BadRequestError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                     case 401:
                         throw new UnauthorizedError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
+                    case 403:
+                        throw new ForbiddenError(JsonUtils.Deserialize<object>(responseBody));
+                    case 429:
+                        throw new TooManyRequestsError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
+                    case 500:
+                        throw new InternalServerError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                 }
@@ -130,9 +132,9 @@ public partial class FilesClient : IFilesClient
     ///     new GetFilesMetadataRequest
     ///     {
     ///         PageSize = 5,
-    ///         FilterDateFrom = "2025-02-20T21:56:23Z",
-    ///         FilterDateTo = "2025-03-20T21:56:23Z",
-    ///         FilterFileType = FileType.EarnedRewardApprovedDailyReconciliationFile,
+    ///         FilterDateFrom = "2026-08-01T00:00:00Z",
+    ///         FilterDateTo = "2026-08-31T23:59:59Z",
+    ///         FilterFileType = FileType.PayoutReconciliationFile,
     ///         Sort = [FilesMetadataSortOptions.SentDateDesc],
     ///     }
     /// );

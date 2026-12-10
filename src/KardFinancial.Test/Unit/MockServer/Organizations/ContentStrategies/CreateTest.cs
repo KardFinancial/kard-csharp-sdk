@@ -21,6 +21,9 @@ public class CreateTest : BaseMockServerTest
                   "name": "Featured Travel",
                   "sort": "HIGHEST_CASHBACK",
                   "filters": {
+                    "merchants": [
+                      "merchant-123"
+                    ],
                     "offerFeatures": [
                       "INTERACTIVE"
                     ]
@@ -48,6 +51,9 @@ public class CreateTest : BaseMockServerTest
                 "organizationId": "org-123",
                 "sort": "HIGHEST_CASHBACK",
                 "filters": {
+                  "merchants": [
+                    "merchant-123"
+                  ],
                   "offerFeatures": [
                     "INTERACTIVE"
                   ]
@@ -70,6 +76,7 @@ public class CreateTest : BaseMockServerTest
                 WireMock
                     .RequestBuilders.Request.Create()
                     .WithPath("/v2/issuers/org-123/contentStrategies")
+                    .WithHeader("Content-Type", "application/json")
                     .UsingPost()
                     .WithBodyAsJson(requestJson)
             )
@@ -93,6 +100,7 @@ public class CreateTest : BaseMockServerTest
                         Sort = ContentStrategySort.HighestCashback,
                         Filters = new ContentStrategyFilters
                         {
+                            Merchants = new List<string>() { "merchant-123" },
                             OfferFeatures = new List<OfferFeatures>() { OfferFeatures.Interactive },
                         },
                         Categories = new List<CategoryOption>() { CategoryOption.Travel },

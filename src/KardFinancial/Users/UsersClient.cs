@@ -11,12 +11,12 @@ public partial class UsersClient : IUsersClient
     internal UsersClient(RawClient client)
     {
         _client = client;
-        Attributions = new AttributionsClient(_client);
+        Attributions = new KardFinancial.Users.AttributionsClient(_client);
         Auth = new KardFinancial.Users.AuthClient(_client);
         Rewards = new RewardsClient(_client);
     }
 
-    public IAttributionsClient Attributions { get; }
+    public KardFinancial.Users.IAttributionsClient Attributions { get; }
 
     public KardFinancial.Users.IAuthClient Auth { get; }
 
@@ -46,6 +46,7 @@ public partial class UsersClient : IUsersClient
                     ),
                     Body = request,
                     Headers = _headers,
+                    ContentType = "application/json",
                     Options = options,
                 },
                 cancellationToken
@@ -88,216 +89,22 @@ public partial class UsersClient : IUsersClient
             {
                 switch (response.StatusCode)
                 {
-                    case 207:
-                        throw new MultiStatus(
-                            JsonUtils.Deserialize<CreateUsersMultiStatusResponse>(responseBody)
+                    case 400:
+                        throw new BadRequestError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                     case 401:
                         throw new UnauthorizedError(
-                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
-                        );
-                    case 400:
-                        throw new InvalidRequest(
-                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
-                        );
-                    case 500:
-                        throw new InternalServerError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                     case 409:
                         throw new ConflictError(JsonUtils.Deserialize<ErrorResponse>(responseBody));
-                }
-            }
-            catch (JsonException)
-            {
-                // unable to map error response, throwing generic error
-            }
-            throw new KardApiException(
-                $"Error with status code {response.StatusCode}",
-                response.StatusCode,
-                responseBody
-            );
-        }
-    }
-
-    private async Task<WithRawResponse<UserResponseObject>> UpdateAsyncCore(
-        string organizationId,
-        string userId,
-        UpdateUserObject request,
-        RequestOptions? options = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var _headers = await new KardFinancial.Core.HeadersBuilder.Builder()
-            .Add(_client.Options.Headers)
-            .Add(_client.Options.AdditionalHeaders)
-            .Add(options?.AdditionalHeaders)
-            .BuildAsync()
-            .ConfigureAwait(false);
-        var response = await _client
-            .SendRequestAsync(
-                new JsonRequest
-                {
-                    Method = HttpMethod.Put,
-                    Path = string.Format(
-                        "v2/issuers/{0}/users/{1}",
-                        ValueConvert.ToPathParameterString(organizationId),
-                        ValueConvert.ToPathParameterString(userId)
-                    ),
-                    Body = request,
-                    Headers = _headers,
-                    Options = options,
-                },
-                cancellationToken
-            )
-            .ConfigureAwait(false);
-        if (response.StatusCode is >= 200 and < 400)
-        {
-            var responseBody = await response
-                .Raw.Content.ReadAsStringAsync(cancellationToken)
-                .ConfigureAwait(false);
-            try
-            {
-                var responseData = JsonUtils.Deserialize<UserResponseObject>(responseBody)!;
-                return new WithRawResponse<UserResponseObject>()
-                {
-                    Data = responseData,
-                    RawResponse = new RawResponse()
-                    {
-                        StatusCode = response.Raw.StatusCode,
-                        Url = response.Raw.RequestMessage?.RequestUri ?? new Uri("about:blank"),
-                        Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
-                    },
-                };
-            }
-            catch (JsonException e)
-            {
-                throw new KardApiException(
-                    "Failed to deserialize response",
-                    response.StatusCode,
-                    responseBody,
-                    e
-                );
-            }
-        }
-        {
-            var responseBody = await response
-                .Raw.Content.ReadAsStringAsync(cancellationToken)
-                .ConfigureAwait(false);
-            try
-            {
-                switch (response.StatusCode)
-                {
-                    case 401:
-                        throw new UnauthorizedError(
-                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
-                        );
-                    case 400:
-                        throw new InvalidRequest(
+                    case 429:
+                        throw new TooManyRequestsError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                     case 500:
                         throw new InternalServerError(
-                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
-                        );
-                    case 404:
-                        throw new DoesNotExistError(
-                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
-                        );
-                }
-            }
-            catch (JsonException)
-            {
-                // unable to map error response, throwing generic error
-            }
-            throw new KardApiException(
-                $"Error with status code {response.StatusCode}",
-                response.StatusCode,
-                responseBody
-            );
-        }
-    }
-
-    private async Task<WithRawResponse<DeleteUserResponseObject>> DeleteAsyncCore(
-        string organizationId,
-        string userId,
-        RequestOptions? options = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var _headers = await new KardFinancial.Core.HeadersBuilder.Builder()
-            .Add(_client.Options.Headers)
-            .Add(_client.Options.AdditionalHeaders)
-            .Add(options?.AdditionalHeaders)
-            .BuildAsync()
-            .ConfigureAwait(false);
-        var response = await _client
-            .SendRequestAsync(
-                new JsonRequest
-                {
-                    Method = HttpMethod.Delete,
-                    Path = string.Format(
-                        "v2/issuers/{0}/users/{1}",
-                        ValueConvert.ToPathParameterString(organizationId),
-                        ValueConvert.ToPathParameterString(userId)
-                    ),
-                    Headers = _headers,
-                    Options = options,
-                },
-                cancellationToken
-            )
-            .ConfigureAwait(false);
-        if (response.StatusCode is >= 200 and < 400)
-        {
-            var responseBody = await response
-                .Raw.Content.ReadAsStringAsync(cancellationToken)
-                .ConfigureAwait(false);
-            try
-            {
-                var responseData = JsonUtils.Deserialize<DeleteUserResponseObject>(responseBody)!;
-                return new WithRawResponse<DeleteUserResponseObject>()
-                {
-                    Data = responseData,
-                    RawResponse = new RawResponse()
-                    {
-                        StatusCode = response.Raw.StatusCode,
-                        Url = response.Raw.RequestMessage?.RequestUri ?? new Uri("about:blank"),
-                        Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
-                    },
-                };
-            }
-            catch (JsonException e)
-            {
-                throw new KardApiException(
-                    "Failed to deserialize response",
-                    response.StatusCode,
-                    responseBody,
-                    e
-                );
-            }
-        }
-        {
-            var responseBody = await response
-                .Raw.Content.ReadAsStringAsync(cancellationToken)
-                .ConfigureAwait(false);
-            try
-            {
-                switch (response.StatusCode)
-                {
-                    case 401:
-                        throw new UnauthorizedError(
-                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
-                        );
-                    case 400:
-                        throw new InvalidRequest(
-                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
-                        );
-                    case 500:
-                        throw new InternalServerError(
-                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
-                        );
-                    case 404:
-                        throw new DoesNotExistError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                 }
@@ -384,12 +191,213 @@ public partial class UsersClient : IUsersClient
                         throw new UnauthorizedError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
+                    case 404:
+                        throw new NotFoundError(JsonUtils.Deserialize<ErrorResponse>(responseBody));
+                    case 429:
+                        throw new TooManyRequestsError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
                     case 500:
                         throw new InternalServerError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
+                }
+            }
+            catch (JsonException)
+            {
+                // unable to map error response, throwing generic error
+            }
+            throw new KardApiException(
+                $"Error with status code {response.StatusCode}",
+                response.StatusCode,
+                responseBody
+            );
+        }
+    }
+
+    private async Task<WithRawResponse<UserResponseObject>> UpdateAsyncCore(
+        string organizationId,
+        string userId,
+        UpdateUserObject request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var _headers = await new KardFinancial.Core.HeadersBuilder.Builder()
+            .Add(_client.Options.Headers)
+            .Add(_client.Options.AdditionalHeaders)
+            .Add(options?.AdditionalHeaders)
+            .BuildAsync()
+            .ConfigureAwait(false);
+        var response = await _client
+            .SendRequestAsync(
+                new JsonRequest
+                {
+                    Method = HttpMethod.Put,
+                    Path = string.Format(
+                        "v2/issuers/{0}/users/{1}",
+                        ValueConvert.ToPathParameterString(organizationId),
+                        ValueConvert.ToPathParameterString(userId)
+                    ),
+                    Body = request,
+                    Headers = _headers,
+                    ContentType = "application/json",
+                    Options = options,
+                },
+                cancellationToken
+            )
+            .ConfigureAwait(false);
+        if (response.StatusCode is >= 200 and < 400)
+        {
+            var responseBody = await response
+                .Raw.Content.ReadAsStringAsync(cancellationToken)
+                .ConfigureAwait(false);
+            try
+            {
+                var responseData = JsonUtils.Deserialize<UserResponseObject>(responseBody)!;
+                return new WithRawResponse<UserResponseObject>()
+                {
+                    Data = responseData,
+                    RawResponse = new RawResponse()
+                    {
+                        StatusCode = response.Raw.StatusCode,
+                        Url = response.Raw.RequestMessage?.RequestUri ?? new Uri("about:blank"),
+                        Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
+                    },
+                };
+            }
+            catch (JsonException e)
+            {
+                throw new KardApiException(
+                    "Failed to deserialize response",
+                    response.StatusCode,
+                    responseBody,
+                    e
+                );
+            }
+        }
+        {
+            var responseBody = await response
+                .Raw.Content.ReadAsStringAsync(cancellationToken)
+                .ConfigureAwait(false);
+            try
+            {
+                switch (response.StatusCode)
+                {
+                    case 400:
+                        throw new BadRequestError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
+                    case 401:
+                        throw new UnauthorizedError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
                     case 404:
-                        throw new DoesNotExistError(
+                        throw new NotFoundError(JsonUtils.Deserialize<ErrorResponse>(responseBody));
+                    case 429:
+                        throw new TooManyRequestsError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
+                    case 500:
+                        throw new InternalServerError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
+                }
+            }
+            catch (JsonException)
+            {
+                // unable to map error response, throwing generic error
+            }
+            throw new KardApiException(
+                $"Error with status code {response.StatusCode}",
+                response.StatusCode,
+                responseBody
+            );
+        }
+    }
+
+    private async Task<WithRawResponse<DeleteUserResponseObject>> DeleteAsyncCore(
+        string organizationId,
+        string userId,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var _headers = await new KardFinancial.Core.HeadersBuilder.Builder()
+            .Add(_client.Options.Headers)
+            .Add(_client.Options.AdditionalHeaders)
+            .Add(options?.AdditionalHeaders)
+            .BuildAsync()
+            .ConfigureAwait(false);
+        var response = await _client
+            .SendRequestAsync(
+                new JsonRequest
+                {
+                    Method = HttpMethod.Delete,
+                    Path = string.Format(
+                        "v2/issuers/{0}/users/{1}",
+                        ValueConvert.ToPathParameterString(organizationId),
+                        ValueConvert.ToPathParameterString(userId)
+                    ),
+                    Headers = _headers,
+                    Options = options,
+                },
+                cancellationToken
+            )
+            .ConfigureAwait(false);
+        if (response.StatusCode is >= 200 and < 400)
+        {
+            var responseBody = await response
+                .Raw.Content.ReadAsStringAsync(cancellationToken)
+                .ConfigureAwait(false);
+            try
+            {
+                var responseData = JsonUtils.Deserialize<DeleteUserResponseObject>(responseBody)!;
+                return new WithRawResponse<DeleteUserResponseObject>()
+                {
+                    Data = responseData,
+                    RawResponse = new RawResponse()
+                    {
+                        StatusCode = response.Raw.StatusCode,
+                        Url = response.Raw.RequestMessage?.RequestUri ?? new Uri("about:blank"),
+                        Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
+                    },
+                };
+            }
+            catch (JsonException e)
+            {
+                throw new KardApiException(
+                    "Failed to deserialize response",
+                    response.StatusCode,
+                    responseBody,
+                    e
+                );
+            }
+        }
+        {
+            var responseBody = await response
+                .Raw.Content.ReadAsStringAsync(cancellationToken)
+                .ConfigureAwait(false);
+            try
+            {
+                switch (response.StatusCode)
+                {
+                    case 400:
+                        throw new BadRequestError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
+                    case 401:
+                        throw new UnauthorizedError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
+                    case 404:
+                        throw new NotFoundError(JsonUtils.Deserialize<ErrorResponse>(responseBody));
+                    case 429:
+                        throw new TooManyRequestsError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
+                    case 500:
+                        throw new InternalServerError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                 }
@@ -426,7 +434,6 @@ public partial class UsersClient : IUsersClient
     ///                         Id = "1234567890",
     ///                         Attributes = new UserRequestAttributes
     ///                         {
-    ///                             ZipCode = "11238",
     ///                             EnrolledRewards = new List&lt;EnrolledRewardsType&gt;()
     ///                             {
     ///                                 EnrolledRewardsType.Cardlinked,
@@ -434,9 +441,27 @@ public partial class UsersClient : IUsersClient
     ///                             Email = "user@example.com",
     ///                             HashedEmail =
     ///                                 "a94a8fe5ccb19ba61c4c0873d391e987982fbbd3e2d8a5b76e45a1d4c4e2e3a1",
-    ///                             PhoneNumber = "+14155552671",
     ///                             BirthYear = "1990",
     ///                             HistoricalTransactionsSent = true,
+    ///                             PhoneNumbers = new List&lt;PhoneNumber&gt;()
+    ///                             {
+    ///                                 new PhoneNumber
+    ///                                 {
+    ///                                     Number = "+14155552671",
+    ///                                     Type = PhoneNumberType.Mobile,
+    ///                                 },
+    ///                                 new PhoneNumber
+    ///                                 {
+    ///                                     Number = "+12125550188",
+    ///                                     Type = PhoneNumberType.Home,
+    ///                                 },
+    ///                             },
+    ///                             PostalCodes = new List&lt;PostalCode&gt;()
+    ///                             {
+    ///                                 new PostalCode { Code = "11238", Type = PostalCodeType.Physical },
+    ///                                 new PostalCode { Code = "10028", Type = PostalCodeType.Billing },
+    ///                             },
+    ///                             FederatedUserId = "9876543210",
     ///                         },
     ///                     }
     ///                 )
@@ -458,6 +483,26 @@ public partial class UsersClient : IUsersClient
     }
 
     /// <summary>
+    /// Call this endpoint to fetch the details on a specified user.<br/>
+    /// <br/>
+    /// <b>Required scopes:</b>  `user:read`
+    /// </summary>
+    /// <example><code>
+    /// await client.Users.GetAsync("organization-123", "user-123");
+    /// </code></example>
+    public WithRawResponseTask<UserResponseObject> GetAsync(
+        string organizationId,
+        string userId,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        return new WithRawResponseTask<UserResponseObject>(
+            GetAsyncCore(organizationId, userId, options, cancellationToken)
+        );
+    }
+
+    /// <summary>
     /// Call this endpoint to update the details on a specified user.<br/>
     ///
     /// <b>Required scopes:</b> `user:update`
@@ -475,7 +520,6 @@ public partial class UsersClient : IUsersClient
     ///                     Id = "1234567890",
     ///                     Attributes = new UpdateUserRequestAttributes
     ///                     {
-    ///                         ZipCode = "11238",
     ///                         EnrolledRewards = new List&lt;EnrolledRewardsType&gt;()
     ///                         {
     ///                             EnrolledRewardsType.Cardlinked,
@@ -483,8 +527,26 @@ public partial class UsersClient : IUsersClient
     ///                         Email = "user@example.com",
     ///                         HashedEmail =
     ///                             "a94a8fe5ccb19ba61c4c0873d391e987982fbbd3e2d8a5b76e45a1d4c4e2e3a1",
-    ///                         PhoneNumber = "+14155552671",
     ///                         BirthYear = "1990",
+    ///                         PhoneNumbers = new List&lt;PhoneNumber&gt;()
+    ///                         {
+    ///                             new PhoneNumber
+    ///                             {
+    ///                                 Number = "+14155552671",
+    ///                                 Type = PhoneNumberType.Mobile,
+    ///                             },
+    ///                             new PhoneNumber
+    ///                             {
+    ///                                 Number = "+12125550188",
+    ///                                 Type = PhoneNumberType.Home,
+    ///                             },
+    ///                         },
+    ///                         PostalCodes = new List&lt;PostalCode&gt;()
+    ///                         {
+    ///                             new PostalCode { Code = "11238", Type = PostalCodeType.Physical },
+    ///                             new PostalCode { Code = "10028", Type = PostalCodeType.Billing },
+    ///                         },
+    ///                         FederatedUserId = "9876543210",
     ///                     },
     ///                 }
     ///             )
@@ -522,26 +584,6 @@ public partial class UsersClient : IUsersClient
     {
         return new WithRawResponseTask<DeleteUserResponseObject>(
             DeleteAsyncCore(organizationId, userId, options, cancellationToken)
-        );
-    }
-
-    /// <summary>
-    /// Call this endpoint to fetch the details on a specified user.<br/>
-    /// <br/>
-    /// <b>Required scopes:</b>  `user:read`
-    /// </summary>
-    /// <example><code>
-    /// await client.Users.GetAsync("organization-123", "user-123");
-    /// </code></example>
-    public WithRawResponseTask<UserResponseObject> GetAsync(
-        string organizationId,
-        string userId,
-        RequestOptions? options = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        return new WithRawResponseTask<UserResponseObject>(
-            GetAsyncCore(organizationId, userId, options, cancellationToken)
         );
     }
 }

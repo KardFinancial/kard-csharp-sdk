@@ -26,6 +26,7 @@ public class CreateTest : BaseMockServerTest
                     "subtotal": 800,
                     "currency": "USD",
                     "direction": "DEBIT",
+                    "classification": "PURCHASE",
                     "paymentType": "CARD",
                     "description": "ADVANCEAUTO",
                     "description2": "ADVANCEAUTO",
@@ -82,6 +83,7 @@ public class CreateTest : BaseMockServerTest
                 WireMock
                     .RequestBuilders.Request.Create()
                     .WithPath("/v2/issuers/organization-123/transactions")
+                    .WithHeader("Content-Type", "application/json")
                     .UsingPost()
                     .WithBodyAsJson(requestJson)
             )
@@ -111,6 +113,7 @@ public class CreateTest : BaseMockServerTest
                                     Subtotal = 800,
                                     Currency = "USD",
                                     Direction = DirectionType.Debit,
+                                    Classification = TransactionClassification.Purchase,
                                     PaymentType = TransactionPaymentType.Card,
                                     Description = "ADVANCEAUTO",
                                     Description2 = "ADVANCEAUTO",
@@ -210,6 +213,7 @@ public class CreateTest : BaseMockServerTest
                 WireMock
                     .RequestBuilders.Request.Create()
                     .WithPath("/v2/issuers/organization-123/transactions")
+                    .WithHeader("Content-Type", "application/json")
                     .UsingPost()
                     .WithBodyAsJson(requestJson)
             )

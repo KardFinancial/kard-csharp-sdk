@@ -91,6 +91,24 @@ public record NotificationDataUnion
     }
 
     /// <summary>
+    /// Create an instance of NotificationDataUnion with <see cref="NotificationDataUnion.AttributionEventsFile"/>.
+    /// </summary>
+    public NotificationDataUnion(NotificationDataUnion.AttributionEventsFile value)
+    {
+        Type = "attributionEventsFile";
+        Value = value.Value;
+    }
+
+    /// <summary>
+    /// Create an instance of NotificationDataUnion with <see cref="NotificationDataUnion.UserTransferUpdate"/>.
+    /// </summary>
+    public NotificationDataUnion(NotificationDataUnion.UserTransferUpdate value)
+    {
+        Type = "userTransferUpdate";
+        Value = value.Value;
+    }
+
+    /// <summary>
     /// Discriminant value
     /// </summary>
     [JsonPropertyName("type")]
@@ -140,6 +158,16 @@ public record NotificationDataUnion
     /// Returns true if <see cref="Type"/> is "payoutReconciliationFile"
     /// </summary>
     public bool IsPayoutReconciliationFile => Type == "payoutReconciliationFile";
+
+    /// <summary>
+    /// Returns true if <see cref="Type"/> is "attributionEventsFile"
+    /// </summary>
+    public bool IsAttributionEventsFile => Type == "attributionEventsFile";
+
+    /// <summary>
+    /// Returns true if <see cref="Type"/> is "userTransferUpdate"
+    /// </summary>
+    public bool IsUserTransferUpdate => Type == "userTransferUpdate";
 
     /// <summary>
     /// Returns the value as a <see cref="KardFinancial.EarnedRewardApprovedData"/> if <see cref="Type"/> is 'earnedRewardApproved', otherwise throws an exception.
@@ -227,6 +255,28 @@ public record NotificationDataUnion
                 "NotificationDataUnion.Type is not 'payoutReconciliationFile'"
             );
 
+    /// <summary>
+    /// Returns the value as a <see cref="KardFinancial.AttributionEventsFileData"/> if <see cref="Type"/> is 'attributionEventsFile', otherwise throws an exception.
+    /// </summary>
+    /// <exception cref="Exception">Thrown when <see cref="Type"/> is not 'attributionEventsFile'.</exception>
+    public KardFinancial.AttributionEventsFileData AsAttributionEventsFile() =>
+        IsAttributionEventsFile
+            ? (KardFinancial.AttributionEventsFileData)Value!
+            : throw new global::System.Exception(
+                "NotificationDataUnion.Type is not 'attributionEventsFile'"
+            );
+
+    /// <summary>
+    /// Returns the value as a <see cref="KardFinancial.UserTransferUpdateData"/> if <see cref="Type"/> is 'userTransferUpdate', otherwise throws an exception.
+    /// </summary>
+    /// <exception cref="Exception">Thrown when <see cref="Type"/> is not 'userTransferUpdate'.</exception>
+    public KardFinancial.UserTransferUpdateData AsUserTransferUpdate() =>
+        IsUserTransferUpdate
+            ? (KardFinancial.UserTransferUpdateData)Value!
+            : throw new global::System.Exception(
+                "NotificationDataUnion.Type is not 'userTransferUpdate'"
+            );
+
     public T Match<T>(
         Func<KardFinancial.EarnedRewardApprovedData, T> onEarnedRewardApproved,
         Func<KardFinancial.EarnedRewardSettledData, T> onEarnedRewardSettled,
@@ -236,6 +286,8 @@ public record NotificationDataUnion
         Func<KardFinancial.PushNotificationPlacementFileData, T> onPushNotificationPlacementFile,
         Func<KardFinancial.EmailNotificationPlacementFileData, T> onEmailNotificationPlacementFile,
         Func<KardFinancial.PayoutReconciliationFileData, T> onPayoutReconciliationFile,
+        Func<KardFinancial.AttributionEventsFileData, T> onAttributionEventsFile,
+        Func<KardFinancial.UserTransferUpdateData, T> onUserTransferUpdate,
         Func<string, object?, T> onUnknown_
     )
     {
@@ -253,6 +305,8 @@ public record NotificationDataUnion
                 AsEmailNotificationPlacementFile()
             ),
             "payoutReconciliationFile" => onPayoutReconciliationFile(AsPayoutReconciliationFile()),
+            "attributionEventsFile" => onAttributionEventsFile(AsAttributionEventsFile()),
+            "userTransferUpdate" => onUserTransferUpdate(AsUserTransferUpdate()),
             _ => onUnknown_(Type, Value),
         };
     }
@@ -266,6 +320,8 @@ public record NotificationDataUnion
         Action<KardFinancial.PushNotificationPlacementFileData> onPushNotificationPlacementFile,
         Action<KardFinancial.EmailNotificationPlacementFileData> onEmailNotificationPlacementFile,
         Action<KardFinancial.PayoutReconciliationFileData> onPayoutReconciliationFile,
+        Action<KardFinancial.AttributionEventsFileData> onAttributionEventsFile,
+        Action<KardFinancial.UserTransferUpdateData> onUserTransferUpdate,
         Action<string, object?> onUnknown_
     )
     {
@@ -294,6 +350,12 @@ public record NotificationDataUnion
                 break;
             case "payoutReconciliationFile":
                 onPayoutReconciliationFile(AsPayoutReconciliationFile());
+                break;
+            case "attributionEventsFile":
+                onAttributionEventsFile(AsAttributionEventsFile());
+                break;
+            case "userTransferUpdate":
+                onUserTransferUpdate(AsUserTransferUpdate());
                 break;
             default:
                 onUnknown_(Type, Value);
@@ -417,6 +479,34 @@ public record NotificationDataUnion
         return false;
     }
 
+    /// <summary>
+    /// Attempts to cast the value to a <see cref="KardFinancial.AttributionEventsFileData"/> and returns true if successful.
+    /// </summary>
+    public bool TryAsAttributionEventsFile(out KardFinancial.AttributionEventsFileData? value)
+    {
+        if (Type == "attributionEventsFile")
+        {
+            value = (KardFinancial.AttributionEventsFileData)Value!;
+            return true;
+        }
+        value = null;
+        return false;
+    }
+
+    /// <summary>
+    /// Attempts to cast the value to a <see cref="KardFinancial.UserTransferUpdateData"/> and returns true if successful.
+    /// </summary>
+    public bool TryAsUserTransferUpdate(out KardFinancial.UserTransferUpdateData? value)
+    {
+        if (Type == "userTransferUpdate")
+        {
+            value = (KardFinancial.UserTransferUpdateData)Value!;
+            return true;
+        }
+        value = null;
+        return false;
+    }
+
     public override string ToString() => JsonUtils.Serialize(this);
 
     public static implicit operator NotificationDataUnion(
@@ -449,6 +539,14 @@ public record NotificationDataUnion
 
     public static implicit operator NotificationDataUnion(
         NotificationDataUnion.PayoutReconciliationFile value
+    ) => new(value);
+
+    public static implicit operator NotificationDataUnion(
+        NotificationDataUnion.AttributionEventsFile value
+    ) => new(value);
+
+    public static implicit operator NotificationDataUnion(
+        NotificationDataUnion.UserTransferUpdate value
     ) => new(value);
 
     [Serializable]
@@ -544,6 +642,20 @@ public record NotificationDataUnion
                         ?? throw new JsonException(
                             "Failed to deserialize KardFinancial.PayoutReconciliationFileData"
                         ),
+                "attributionEventsFile" =>
+                    jsonWithoutDiscriminator.Deserialize<KardFinancial.AttributionEventsFileData?>(
+                        options
+                    )
+                        ?? throw new JsonException(
+                            "Failed to deserialize KardFinancial.AttributionEventsFileData"
+                        ),
+                "userTransferUpdate" =>
+                    jsonWithoutDiscriminator.Deserialize<KardFinancial.UserTransferUpdateData?>(
+                        options
+                    )
+                        ?? throw new JsonException(
+                            "Failed to deserialize KardFinancial.UserTransferUpdateData"
+                        ),
                 _ => json.Deserialize<object?>(options),
             };
             return new NotificationDataUnion(discriminator, value);
@@ -575,6 +687,8 @@ public record NotificationDataUnion
                         value.Value,
                         options
                     ),
+                    "attributionEventsFile" => JsonSerializer.SerializeToNode(value.Value, options),
+                    "userTransferUpdate" => JsonSerializer.SerializeToNode(value.Value, options),
                     _ => JsonSerializer.SerializeToNode(value.Value, options),
                 } ?? new JsonObject();
             json["type"] = value.Type;
@@ -762,6 +876,46 @@ public record NotificationDataUnion
 
         public static implicit operator NotificationDataUnion.PayoutReconciliationFile(
             KardFinancial.PayoutReconciliationFileData value
+        ) => new(value);
+    }
+
+    /// <summary>
+    /// Discriminated union type for attributionEventsFile
+    /// </summary>
+    [Serializable]
+    public struct AttributionEventsFile
+    {
+        public AttributionEventsFile(KardFinancial.AttributionEventsFileData value)
+        {
+            Value = value;
+        }
+
+        internal KardFinancial.AttributionEventsFileData Value { get; set; }
+
+        public override string ToString() => Value.ToString() ?? "null";
+
+        public static implicit operator NotificationDataUnion.AttributionEventsFile(
+            KardFinancial.AttributionEventsFileData value
+        ) => new(value);
+    }
+
+    /// <summary>
+    /// Discriminated union type for userTransferUpdate
+    /// </summary>
+    [Serializable]
+    public struct UserTransferUpdate
+    {
+        public UserTransferUpdate(KardFinancial.UserTransferUpdateData value)
+        {
+            Value = value;
+        }
+
+        internal KardFinancial.UserTransferUpdateData Value { get; set; }
+
+        public override string ToString() => Value.ToString() ?? "null";
+
+        public static implicit operator NotificationDataUnion.UserTransferUpdate(
+            KardFinancial.UserTransferUpdateData value
         ) => new(value);
     }
 }

@@ -10,7 +10,7 @@ public record GetTokenRequest
     /// (Beta) Target issuer ID for partners managing multiple issuers on the Kard platform. When set, the auth token will be scoped to this specific issuer. Required if you manage more than one issuer; omit if you operate a single issuer integration.
     /// </summary>
     [JsonIgnore]
-    public string? XKardTargetIssuer { get; set; }
+    public string? KardTargetIssuer { get; set; }
 
     [JsonPropertyName("client_id")]
     public required string ClientId { get; set; }

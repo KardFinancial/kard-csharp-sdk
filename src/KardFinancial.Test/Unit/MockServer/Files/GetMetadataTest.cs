@@ -16,14 +16,16 @@ public class GetMetadataTest : BaseMockServerTest
             {
               "data": [
                 {
-                  "type": "earnedRewardApprovedDailyReconciliationFile",
+                  "type": "payoutReconciliationFile",
                   "attributes": {
-                    "fileName": "test-file-10.jsonl",
-                    "sentAt": "2025-03-09T21:56:23Z",
-                    "lastModified": "2025-03-19T21:56:23Z",
-                    "downloadUrl": "https://default-bucket.s3.us-east-1.amazonaws.com/test-file-10.jsonl?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Checksum-Mode=ENABLED&X-Amz-Credential=test%2F20250320%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20250320T172109Z&X-Amz-Expires=1800&X-Amz-SignedHeaders=host&x-id=GetObject&X-Amz-Signature=c2a7dc6d14d0465b9ba9c24d47574a6bbcfa57856529319f25424c6bb1cf5204"
+                    "fileName": "cardlinked-reconciliation-2607.csv",
+                    "sentAt": "2026-08-15T12:00:00Z",
+                    "lastModified": "2026-08-15T12:00:00Z",
+                    "downloadUrl": "https://default-bucket.s3.us-east-1.amazonaws.com/cardlinked-reconciliation-2607.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Checksum-Mode=ENABLED&X-Amz-Credential=test%2F20260815%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260815T120000Z&X-Amz-Expires=1800&X-Amz-SignedHeaders=host&x-id=GetObject&X-Amz-Signature=c2a7dc6d14d0465b9ba9c24d47574a6bbcfa57856529319f25424c6bb1cf5204",
+                    "periodStart": "2026-07-01T00:00:00.000Z",
+                    "periodEnd": "2026-07-31T23:59:59.999Z"
                   },
-                  "id": "67db3d87cb70469be876c852049"
+                  "id": "3L2fQxH7mNpR9sT1uVwX4yZaBcD"
                 }
               ],
               "links": {
@@ -44,12 +46,9 @@ public class GetMetadataTest : BaseMockServerTest
                     .RequestBuilders.Request.Create()
                     .WithPath("/v2/issuers/organization-123/files/metadata")
                     .WithParam("page%5Bsize%5D", "5")
-                    .WithParam("filter%5BdateFrom%5D", "2025-02-20T21:56:23Z")
-                    .WithParam("filter%5BdateTo%5D", "2025-03-20T21:56:23Z")
-                    .WithParam(
-                        "filter%5BfileType%5D",
-                        "earnedRewardApprovedDailyReconciliationFile"
-                    )
+                    .WithParam("filter%5BdateFrom%5D", "2026-08-01T00:00:00Z")
+                    .WithParam("filter%5BdateTo%5D", "2026-08-31T23:59:59Z")
+                    .WithParam("filter%5BfileType%5D", "payoutReconciliationFile")
                     .WithParam("sort", "-sentDate")
                     .UsingGet()
             )
@@ -65,9 +64,9 @@ public class GetMetadataTest : BaseMockServerTest
             new GetFilesMetadataRequest
             {
                 PageSize = 5,
-                FilterDateFrom = "2025-02-20T21:56:23Z",
-                FilterDateTo = "2025-03-20T21:56:23Z",
-                FilterFileType = FileType.EarnedRewardApprovedDailyReconciliationFile,
+                FilterDateFrom = "2026-08-01T00:00:00Z",
+                FilterDateTo = "2026-08-31T23:59:59Z",
+                FilterFileType = FileType.PayoutReconciliationFile,
                 Sort = [FilesMetadataSortOptions.SentDateDesc],
             }
         );

@@ -1,4 +1,5 @@
 using KardFinancial.Core;
+using KardFinancial.Issuers;
 
 namespace KardFinancial;
 
@@ -27,7 +28,7 @@ public partial class KardClient : IKardClient
                 { "X-Fern-Language", "C#" },
                 { "X-Fern-SDK-Name", "KardFinancial" },
                 { "X-Fern-SDK-Version", Version.Current },
-                { "User-Agent", "KardFinancial/31.0.1" },
+                { "User-Agent", "KardFinancial/31.0.2" },
             }
         );
         foreach (var header in platformHeaders)
@@ -50,18 +51,17 @@ public partial class KardClient : IKardClient
         _client = new RawClient(clientOptionsWithAuth);
         Auth = new AuthClient(_client);
         Files = new FilesClient(_client);
-        Notifications = new NotificationsClient(_client);
         Organizations = new OrganizationsClient(_client);
         Ping = new PingClient(_client);
         Transactions = new TransactionsClient(_client);
         Users = new UsersClient(_client);
+        Notifications = new NotificationsClient(_client);
+        Issuers = new IssuersClient(_client);
     }
 
     public IAuthClient Auth { get; }
 
     public IFilesClient Files { get; }
-
-    public INotificationsClient Notifications { get; }
 
     public IOrganizationsClient Organizations { get; }
 
@@ -70,6 +70,10 @@ public partial class KardClient : IKardClient
     public ITransactionsClient Transactions { get; }
 
     public IUsersClient Users { get; }
+
+    public INotificationsClient Notifications { get; }
+
+    public IIssuersClient Issuers { get; }
 
     private static string GetFromEnvironmentOrThrow(string env, string message)
     {

@@ -32,7 +32,7 @@ public partial class AuthClient : IAuthClient
                 {
                     Method = HttpMethod.Post,
                     Path = string.Format(
-                        "/v2/auth/issuers/{0}/users/{1}/token",
+                        "v2/auth/issuers/{0}/users/{1}/token",
                         ValueConvert.ToPathParameterString(organizationId),
                         ValueConvert.ToPathParameterString(userId)
                     ),
@@ -79,12 +79,16 @@ public partial class AuthClient : IAuthClient
             {
                 switch (response.StatusCode)
                 {
-                    case 500:
-                        throw new InternalServerError(
-                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
-                        );
                     case 401:
                         throw new UnauthorizedError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
+                    case 429:
+                        throw new TooManyRequestsError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
+                    case 500:
+                        throw new InternalServerError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                 }

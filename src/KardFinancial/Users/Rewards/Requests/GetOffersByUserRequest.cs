@@ -23,13 +23,20 @@ public record GetOffersByUserRequest
     public string? FilterSearch { get; set; }
 
     [JsonIgnore]
-    public IEnumerable<PurchaseChannel>? FilterPurchaseChannel { get; set; }
+    public IEnumerable<PurchaseChannel> FilterPurchaseChannel { get; set; } =
+        new List<PurchaseChannel>();
 
     [JsonIgnore]
     public CategoryOption? FilterCategory { get; set; }
 
     [JsonIgnore]
     public bool? FilterIsTargeted { get; set; }
+
+    /// <summary>
+    /// When `true`, returns only offers the user has interacted with. First come offers that require an `ACTIVATE` attribution event and that the user has activated. Then come offers that require attribution with only an `IMPRESSION` event: viewing them through this endpoint logs that impression, so they need no prior event. When `false` or omitted, no interaction filter applies.
+    /// </summary>
+    [JsonIgnore]
+    public bool? FilterHasInteracted { get; set; }
 
     /// <summary>
     /// If provided, response will be sorted by the specified fields
@@ -48,6 +55,12 @@ public record GetOffersByUserRequest
     /// </summary>
     [JsonIgnore]
     public IEnumerable<ComponentType> SupportedComponents { get; set; } = new List<ComponentType>();
+
+    /// <summary>
+    /// When `true`, each `standardOffer` resource carries a `links.details` URL that opens that offer's details page in the Kard WebView, already authenticated for the user. Append `&source=EMAIL` (or another channel) to attribute the visit. The URL embeds a long-lived user token, so treat it as a credential: place it only in messages sent to that user.
+    /// </summary>
+    [JsonIgnore]
+    public bool? IncludeWebViewLinks { get; set; }
 
     /// <inheritdoc />
     public override string ToString()

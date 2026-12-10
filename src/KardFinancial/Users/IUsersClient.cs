@@ -4,7 +4,7 @@ namespace KardFinancial;
 
 public partial interface IUsersClient
 {
-    public IAttributionsClient Attributions { get; }
+    public KardFinancial.Users.IAttributionsClient Attributions { get; }
     public KardFinancial.Users.IAuthClient Auth { get; }
     public IRewardsClient Rewards { get; }
 
@@ -17,6 +17,18 @@ public partial interface IUsersClient
     WithRawResponseTask<CreateUsersObject> CreateAsync(
         string organizationId,
         CreateUsersObject request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Call this endpoint to fetch the details on a specified user.<br/>
+    /// <br/>
+    /// <b>Required scopes:</b>  `user:read`
+    /// </summary>
+    WithRawResponseTask<UserResponseObject> GetAsync(
+        string organizationId,
+        string userId,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     );
@@ -40,18 +52,6 @@ public partial interface IUsersClient
     /// <b>Required scopes:</b> `user:delete`
     /// </summary>
     WithRawResponseTask<DeleteUserResponseObject> DeleteAsync(
-        string organizationId,
-        string userId,
-        RequestOptions? options = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>
-    /// Call this endpoint to fetch the details on a specified user.<br/>
-    /// <br/>
-    /// <b>Required scopes:</b>  `user:read`
-    /// </summary>
-    WithRawResponseTask<UserResponseObject> GetAsync(
         string organizationId,
         string userId,
         RequestOptions? options = null,

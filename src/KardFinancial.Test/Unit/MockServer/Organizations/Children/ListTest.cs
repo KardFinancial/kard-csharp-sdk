@@ -20,21 +20,7 @@ public class ListTest : BaseMockServerTest
                   "id": "id",
                   "attributes": {
                     "name": "name",
-                    "externalId": "externalId",
                     "bins": [
-                      "bins",
-                      "bins"
-                    ]
-                  }
-                },
-                {
-                  "type": "organization",
-                  "id": "id",
-                  "attributes": {
-                    "name": "name",
-                    "externalId": "externalId",
-                    "bins": [
-                      "bins",
                       "bins"
                     ]
                   }

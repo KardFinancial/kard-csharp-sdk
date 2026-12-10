@@ -31,11 +31,12 @@ public partial class TransactionsClient : ITransactionsClient
                 {
                     Method = HttpMethod.Post,
                     Path = string.Format(
-                        "/v2/issuers/{0}/transactions",
+                        "v2/issuers/{0}/transactions",
                         ValueConvert.ToPathParameterString(organizationId)
                     ),
                     Body = request,
                     Headers = _headers,
+                    ContentType = "application/json",
                     Options = options,
                 },
                 cancellationToken
@@ -78,24 +79,24 @@ public partial class TransactionsClient : ITransactionsClient
             {
                 switch (response.StatusCode)
                 {
-                    case 207:
-                        throw new CreateIncomingTransactionsMultiStatus(
-                            JsonUtils.Deserialize<TransactionsMultiResponse>(responseBody)
+                    case 400:
+                        throw new BadRequestError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                     case 401:
                         throw new UnauthorizedError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
+                    case 409:
+                        throw new ConflictError(JsonUtils.Deserialize<ErrorResponse>(responseBody));
+                    case 429:
+                        throw new TooManyRequestsError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                     case 500:
                         throw new InternalServerError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
-                    case 400:
-                        throw new InvalidRequest(
-                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
-                        );
-                    case 409:
-                        throw new ConflictError(JsonUtils.Deserialize<ErrorResponse>(responseBody));
                 }
             }
             catch (JsonException)
@@ -129,11 +130,12 @@ public partial class TransactionsClient : ITransactionsClient
                 {
                     Method = HttpMethod.Post,
                     Path = string.Format(
-                        "/v2/issuers/{0}/fraud",
+                        "v2/issuers/{0}/fraud",
                         ValueConvert.ToPathParameterString(organizationId)
                     ),
                     Body = request,
                     Headers = _headers,
+                    ContentType = "application/json",
                     Options = options,
                 },
                 cancellationToken
@@ -178,20 +180,20 @@ public partial class TransactionsClient : ITransactionsClient
             {
                 switch (response.StatusCode)
                 {
-                    case 207:
-                        throw new FraudMultiStatus(
-                            JsonUtils.Deserialize<FraudulentTransactionResponse>(responseBody)
+                    case 400:
+                        throw new BadRequestError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                     case 401:
                         throw new UnauthorizedError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
-                    case 500:
-                        throw new InternalServerError(
+                    case 429:
+                        throw new TooManyRequestsError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
-                    case 400:
-                        throw new InvalidRequest(
+                    case 500:
+                        throw new InternalServerError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                 }
@@ -228,12 +230,13 @@ public partial class TransactionsClient : ITransactionsClient
                 {
                     Method = HttpMethod.Post,
                     Path = string.Format(
-                        "/v2/issuers/{0}/users/{1}/audits",
+                        "v2/issuers/{0}/users/{1}/audits",
                         ValueConvert.ToPathParameterString(organizationId),
                         ValueConvert.ToPathParameterString(userId)
                     ),
                     Body = request,
                     Headers = _headers,
+                    ContentType = "application/json",
                     Options = options,
                 },
                 cancellationToken
@@ -276,28 +279,26 @@ public partial class TransactionsClient : ITransactionsClient
             {
                 switch (response.StatusCode)
                 {
-                    case 207:
-                        throw new CreateAuditMultiStatus(
-                            JsonUtils.Deserialize<CreateAuditMultiStatusResponse>(responseBody)
+                    case 400:
+                        throw new BadRequestError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                     case 401:
                         throw new UnauthorizedError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
+                    case 404:
+                        throw new NotFoundError(JsonUtils.Deserialize<ErrorResponse>(responseBody));
+                    case 409:
+                        throw new ConflictError(JsonUtils.Deserialize<ErrorResponse>(responseBody));
+                    case 429:
+                        throw new TooManyRequestsError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                     case 500:
                         throw new InternalServerError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
-                    case 400:
-                        throw new InvalidRequest(
-                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
-                        );
-                    case 404:
-                        throw new DoesNotExistError(
-                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
-                        );
-                    case 409:
-                        throw new ConflictError(JsonUtils.Deserialize<ErrorResponse>(responseBody));
                 }
             }
             catch (JsonException)
@@ -333,11 +334,12 @@ public partial class TransactionsClient : ITransactionsClient
                 {
                     Method = HttpMethod.Post,
                     Path = string.Format(
-                        "/v2/issuers/{0}/transactions/uploads",
+                        "v2/issuers/{0}/transactions/uploads",
                         ValueConvert.ToPathParameterString(organizationId)
                     ),
                     Body = request,
                     Headers = _headers,
+                    ContentType = "application/json",
                     Options = options,
                 },
                 cancellationToken
@@ -382,16 +384,18 @@ public partial class TransactionsClient : ITransactionsClient
             {
                 switch (response.StatusCode)
                 {
-                    case 403:
-                        throw new ForbiddenError(
+                    case 400:
+                        throw new BadRequestError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                     case 401:
                         throw new UnauthorizedError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
-                    case 400:
-                        throw new InvalidRequest(
+                    case 403:
+                        throw new ForbiddenError(JsonUtils.Deserialize<object>(responseBody));
+                    case 429:
+                        throw new TooManyRequestsError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                     case 500:
@@ -442,7 +446,7 @@ public partial class TransactionsClient : ITransactionsClient
                 {
                     Method = HttpMethod.Get,
                     Path = string.Format(
-                        "/v2/issuers/{0}/users/{1}/earned-rewards",
+                        "v2/issuers/{0}/users/{1}/earned-rewards",
                         ValueConvert.ToPathParameterString(organizationId),
                         ValueConvert.ToPathParameterString(userId)
                     ),
@@ -491,7 +495,7 @@ public partial class TransactionsClient : ITransactionsClient
                 switch (response.StatusCode)
                 {
                     case 400:
-                        throw new InvalidRequest(
+                        throw new BadRequestError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                     case 401:
@@ -499,7 +503,9 @@ public partial class TransactionsClient : ITransactionsClient
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                     case 404:
-                        throw new DoesNotExistError(
+                        throw new NotFoundError(JsonUtils.Deserialize<ErrorResponse>(responseBody));
+                    case 429:
+                        throw new TooManyRequestsError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                     case 500:
@@ -527,7 +533,8 @@ public partial class TransactionsClient : ITransactionsClient
     /// - `coreTransaction`: For transactions from core banking systems with limited card-level data.<br/>
     ///
     /// <b>Required scopes:</b> `transaction:write`<br/>
-    /// <b>Note:</b> `Maximum of 500 transactions can be created per request`.
+    /// <b>Note:</b> `Maximum of 500 transactions can be created per request`.<br/>
+    /// <b>Partial acceptance:</b> when ingestion is over capacity, the transactions that could not be queued come back as `429` items in a `207` response, and the rest of the batch is queued. Send only those again, with the same `id`, after the `Retry-After` header. If none of the batch could be queued, the whole response is a `429` that lists each transaction. See [Rate Limits](/2024-10-01/api/integration-guides/rate-limits#partially-accepted-batches).
     /// </summary>
     /// <example><code>
     /// await client.Transactions.CreateAsync(
@@ -549,6 +556,7 @@ public partial class TransactionsClient : ITransactionsClient
     ///                             Subtotal = 800,
     ///                             Currency = "USD",
     ///                             Direction = DirectionType.Debit,
+    ///                             Classification = TransactionClassification.Purchase,
     ///                             PaymentType = TransactionPaymentType.Card,
     ///                             Description = "ADVANCEAUTO",
     ///                             Description2 = "ADVANCEAUTO",

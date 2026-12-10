@@ -13,6 +13,7 @@ public record AuditAttributes : IJsonOnDeserialized
 
     /// <summary>
     /// Audit Code - Enum. Please submit the code that is most relevant to your audit request.
+    ///
     ///             <list type="bullet">
     ///               <item><description>`3005` : Customer is claiming cashback is incorrect - INCORRECT CASHBACK CLAIM</description></item>
     ///               <item><description>`3006` : Transaction is missing the cashback award - MISSING CASHBACK AWARD</description></item>

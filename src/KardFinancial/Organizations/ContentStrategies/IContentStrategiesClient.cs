@@ -5,21 +5,21 @@ namespace KardFinancial.Organizations;
 public partial interface IContentStrategiesClient
 {
     /// <summary>
-    /// Create a content strategy for the organization. The strategy name must be unique within the organization.
-    /// </summary>
-    WithRawResponseTask<ContentStrategyResponse> CreateAsync(
-        string organizationId,
-        CreateContentStrategyRequestBody request,
-        RequestOptions? options = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>
     /// List content strategies belonging to the authenticated organization
     /// </summary>
     WithRawResponseTask<ContentStrategyListResponse> ListAsync(
         string organizationId,
         ListContentStrategiesRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Create a content strategy for the organization. The strategy name must be unique within the organization.
+    /// </summary>
+    WithRawResponseTask<ContentStrategyResponse> CreateAsync(
+        string organizationId,
+        CreateContentStrategyRequestBody request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     );

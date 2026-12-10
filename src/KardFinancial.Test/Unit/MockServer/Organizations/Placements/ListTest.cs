@@ -20,37 +20,8 @@ public class ListTest : BaseMockServerTest
                   "id": "id",
                   "attributes": {
                     "name": "name",
-                    "displayName": "displayName",
                     "organizationId": "organizationId",
-                    "availableSlots": 1,
-                    "contentStrategyId": "contentStrategyId"
-                  },
-                  "relationships": {
-                    "contentStrategy": {
-                      "data": {
-                        "type": "type",
-                        "id": "id"
-                      }
-                    }
-                  }
-                },
-                {
-                  "type": "placement",
-                  "id": "id",
-                  "attributes": {
-                    "name": "name",
-                    "displayName": "displayName",
-                    "organizationId": "organizationId",
-                    "availableSlots": 1,
-                    "contentStrategyId": "contentStrategyId"
-                  },
-                  "relationships": {
-                    "contentStrategy": {
-                      "data": {
-                        "type": "type",
-                        "id": "id"
-                      }
-                    }
+                    "availableSlots": 1
                   }
                 }
               ],
@@ -61,74 +32,14 @@ public class ListTest : BaseMockServerTest
                   "attributes": {
                     "name": "name",
                     "organizationId": "organizationId",
-                    "sort": "NEWLY_LIVE",
-                    "filters": {
-                      "categories": [
-                        "categories",
-                        "categories"
-                      ],
-                      "categoryExclusions": [
-                        "categoryExclusions",
-                        "categoryExclusions"
-                      ],
-                      "merchantExclusions": [
-                        "merchantExclusions",
-                        "merchantExclusions"
-                      ],
-                      "offerFeatures": [
-                        "INTERACTIVE",
-                        "INTERACTIVE"
-                      ]
-                    },
+                    "filters": {},
                     "categories": [
-                      "Arts & Entertainment",
                       "Arts & Entertainment"
                     ],
                     "categoryExclusions": [
-                      "Arts & Entertainment",
                       "Arts & Entertainment"
                     ],
                     "merchantExclusions": [
-                      "merchantExclusions",
-                      "merchantExclusions"
-                    ]
-                  }
-                },
-                {
-                  "type": "contentStrategy",
-                  "id": "id",
-                  "attributes": {
-                    "name": "name",
-                    "organizationId": "organizationId",
-                    "sort": "NEWLY_LIVE",
-                    "filters": {
-                      "categories": [
-                        "categories",
-                        "categories"
-                      ],
-                      "categoryExclusions": [
-                        "categoryExclusions",
-                        "categoryExclusions"
-                      ],
-                      "merchantExclusions": [
-                        "merchantExclusions",
-                        "merchantExclusions"
-                      ],
-                      "offerFeatures": [
-                        "INTERACTIVE",
-                        "INTERACTIVE"
-                      ]
-                    },
-                    "categories": [
-                      "Arts & Entertainment",
-                      "Arts & Entertainment"
-                    ],
-                    "categoryExclusions": [
-                      "Arts & Entertainment",
-                      "Arts & Entertainment"
-                    ],
-                    "merchantExclusions": [
-                      "merchantExclusions",
                       "merchantExclusions"
                     ]
                   }

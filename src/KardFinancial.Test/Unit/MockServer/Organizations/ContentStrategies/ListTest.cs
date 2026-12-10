@@ -21,74 +21,14 @@ public class ListTest : BaseMockServerTest
                   "attributes": {
                     "name": "name",
                     "organizationId": "organizationId",
-                    "sort": "NEWLY_LIVE",
-                    "filters": {
-                      "categories": [
-                        "categories",
-                        "categories"
-                      ],
-                      "categoryExclusions": [
-                        "categoryExclusions",
-                        "categoryExclusions"
-                      ],
-                      "merchantExclusions": [
-                        "merchantExclusions",
-                        "merchantExclusions"
-                      ],
-                      "offerFeatures": [
-                        "INTERACTIVE",
-                        "INTERACTIVE"
-                      ]
-                    },
+                    "filters": {},
                     "categories": [
-                      "Arts & Entertainment",
                       "Arts & Entertainment"
                     ],
                     "categoryExclusions": [
-                      "Arts & Entertainment",
                       "Arts & Entertainment"
                     ],
                     "merchantExclusions": [
-                      "merchantExclusions",
-                      "merchantExclusions"
-                    ]
-                  }
-                },
-                {
-                  "type": "contentStrategy",
-                  "id": "id",
-                  "attributes": {
-                    "name": "name",
-                    "organizationId": "organizationId",
-                    "sort": "NEWLY_LIVE",
-                    "filters": {
-                      "categories": [
-                        "categories",
-                        "categories"
-                      ],
-                      "categoryExclusions": [
-                        "categoryExclusions",
-                        "categoryExclusions"
-                      ],
-                      "merchantExclusions": [
-                        "merchantExclusions",
-                        "merchantExclusions"
-                      ],
-                      "offerFeatures": [
-                        "INTERACTIVE",
-                        "INTERACTIVE"
-                      ]
-                    },
-                    "categories": [
-                      "Arts & Entertainment",
-                      "Arts & Entertainment"
-                    ],
-                    "categoryExclusions": [
-                      "Arts & Entertainment",
-                      "Arts & Entertainment"
-                    ],
-                    "merchantExclusions": [
-                      "merchantExclusions",
                       "merchantExclusions"
                     ]
                   }

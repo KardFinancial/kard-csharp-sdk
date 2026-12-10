@@ -36,7 +36,7 @@ public partial class SubscriptionsClient : ISubscriptionsClient
                 {
                     Method = HttpMethod.Get,
                     Path = string.Format(
-                        "/v2/issuers/{0}/subscriptions",
+                        "v2/issuers/{0}/subscriptions",
                         ValueConvert.ToPathParameterString(organizationId)
                     ),
                     QueryString = _queryString,
@@ -86,11 +86,15 @@ public partial class SubscriptionsClient : ISubscriptionsClient
                 switch (response.StatusCode)
                 {
                     case 400:
-                        throw new InvalidRequest(
+                        throw new BadRequestError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                     case 401:
                         throw new UnauthorizedError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
+                    case 429:
+                        throw new TooManyRequestsError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                     case 500:
@@ -130,11 +134,12 @@ public partial class SubscriptionsClient : ISubscriptionsClient
                 {
                     Method = HttpMethod.Post,
                     Path = string.Format(
-                        "/v2/issuers/{0}/subscriptions",
+                        "v2/issuers/{0}/subscriptions",
                         ValueConvert.ToPathParameterString(organizationId)
                     ),
                     Body = request,
                     Headers = _headers,
+                    ContentType = "application/json",
                     Options = options,
                 },
                 cancellationToken
@@ -179,20 +184,24 @@ public partial class SubscriptionsClient : ISubscriptionsClient
             {
                 switch (response.StatusCode)
                 {
+                    case 400:
+                        throw new BadRequestError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
                     case 401:
                         throw new UnauthorizedError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
+                    case 409:
+                        throw new ConflictError(JsonUtils.Deserialize<ErrorResponse>(responseBody));
+                    case 429:
+                        throw new TooManyRequestsError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                     case 500:
                         throw new InternalServerError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
-                    case 400:
-                        throw new InvalidRequest(
-                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
-                        );
-                    case 409:
-                        throw new ConflictError(JsonUtils.Deserialize<ErrorResponse>(responseBody));
                 }
             }
             catch (JsonException)
@@ -227,12 +236,13 @@ public partial class SubscriptionsClient : ISubscriptionsClient
                 {
                     Method = HttpMethodExtensions.Patch,
                     Path = string.Format(
-                        "/v2/issuers/{0}/subscriptions/{1}",
+                        "v2/issuers/{0}/subscriptions/{1}",
                         ValueConvert.ToPathParameterString(organizationId),
                         ValueConvert.ToPathParameterString(subscriptionId)
                     ),
                     Body = request,
                     Headers = _headers,
+                    ContentType = "application/json",
                     Options = options,
                 },
                 cancellationToken
@@ -277,20 +287,22 @@ public partial class SubscriptionsClient : ISubscriptionsClient
             {
                 switch (response.StatusCode)
                 {
+                    case 400:
+                        throw new BadRequestError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
                     case 401:
                         throw new UnauthorizedError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
+                    case 404:
+                        throw new NotFoundError(JsonUtils.Deserialize<ErrorResponse>(responseBody));
+                    case 429:
+                        throw new TooManyRequestsError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
                     case 500:
                         throw new InternalServerError(
-                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
-                        );
-                    case 400:
-                        throw new InvalidRequest(
-                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
-                        );
-                    case 404:
-                        throw new DoesNotExistError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                 }

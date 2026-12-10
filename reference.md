@@ -78,9 +78,9 @@ await client.Files.GetMetadataAsync(
     new GetFilesMetadataRequest
     {
         PageSize = 5,
-        FilterDateFrom = "2025-02-20T21:56:23Z",
-        FilterDateTo = "2025-03-20T21:56:23Z",
-        FilterFileType = FileType.EarnedRewardApprovedDailyReconciliationFile,
+        FilterDateFrom = "2026-08-01T00:00:00Z",
+        FilterDateTo = "2026-08-31T23:59:59Z",
+        FilterFileType = FileType.PayoutReconciliationFile,
         Sort = [FilesMetadataSortOptions.SentDateDesc],
     }
 );
@@ -107,247 +107,6 @@ await client.Files.GetMetadataAsync(
 <dd>
 
 **request:** `GetFilesMetadataRequest` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## Subscriptions
-<details><summary><code>client.Notifications.Subscriptions.<a href="/src/KardFinancial/Notifications/Subscriptions/SubscriptionsClient.cs">GetAsync</a>(organizationId, GetSubscriptionsRequest { ... }) -> WithRawResponseTask&lt;SubscriptionsResponseObject&gt;</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Call this endpoint to fetch the subscriptions of the provided issuer.<br/>
-<b>Required scopes:</b> `notifications:read`
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```csharp
-await client.Notifications.Subscriptions.GetAsync(
-    "organization-123",
-    new GetSubscriptionsRequest()
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**organizationId:** `string` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `GetSubscriptionsRequest` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.Notifications.Subscriptions.<a href="/src/KardFinancial/Notifications/Subscriptions/SubscriptionsClient.cs">CreateAsync</a>(organizationId, SubscriptionRequestBody { ... }) -> WithRawResponseTask&lt;CreateSubscriptionsResponseObject&gt;</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Call this endpoint to subscribe to notification events.<br/>
-<b>Required scopes:</b> `notifications:write`
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```csharp
-await client.Notifications.Subscriptions.CreateAsync(
-    "organization-123",
-    new SubscriptionRequestBody
-    {
-        Data = new List<SubscriptionRequestUnion>()
-        {
-            new SubscriptionRequestUnion(
-                new SubscriptionRequestUnion.Subscription(
-                    new SubscriptionRequest
-                    {
-                        Attributes = new SubscriptionRequestAttributes
-                        {
-                            EventName = NotificationType.EarnedRewardApproved,
-                            WebhookUrl = "https://webhookUrl.com/post",
-                            Enabled = true,
-                        },
-                    }
-                )
-            ),
-        },
-    }
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**organizationId:** `string` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `SubscriptionRequestBody` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.Notifications.Subscriptions.<a href="/src/KardFinancial/Notifications/Subscriptions/SubscriptionsClient.cs">UpdateAsync</a>(organizationId, subscriptionId, UpdateSubscriptionRequestBody { ... }) -> WithRawResponseTask&lt;UpdateSubscriptionsResponseObject&gt;</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Call this endpoint to update existing notification subscriptions.<br/>
-<b>Required scopes:</b> `notifications:write`
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```csharp
-await client.Notifications.Subscriptions.UpdateAsync(
-    "organization-123",
-    "subscription-123",
-    new UpdateSubscriptionRequestBody
-    {
-        Data = new UpdateSubscriptionRequestUnion(
-            new UpdateSubscriptionRequestUnion.Subscription(
-                new UpdateSubscriptionRequest
-                {
-                    Attributes = new UpdateSubscriptionRequestAttributes
-                    {
-                        EventName = NotificationType.EarnedRewardApproved,
-                        WebhookUrl = "https://webhookUrl.com/post",
-                        Enabled = true,
-                    },
-                }
-            )
-        ),
-    }
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**organizationId:** `string` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**subscriptionId:** `string` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `UpdateSubscriptionRequestBody` 
     
 </dd>
 </dl>
@@ -389,1081 +148,6 @@ Retrieve organization details for the authenticated issuer
 ```csharp
 await client.Organizations.GetAsync();
 ```
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## Children
-<details><summary><code>client.Organizations.Children.<a href="/src/KardFinancial/Organizations/Children/ChildrenClient.cs">ListAsync</a>(organizationId, ListChildrenRequest { ... }) -> WithRawResponseTask&lt;ChildOrganizationListResponse&gt;</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-List child organizations belonging to the authenticated issuer
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```csharp
-await client.Organizations.Children.ListAsync("organizationId", new ListChildrenRequest());
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**organizationId:** `string` — Unique identifier of the parent organization
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `ListChildrenRequest` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.Organizations.Children.<a href="/src/KardFinancial/Organizations/Children/ChildrenClient.cs">CreateAsync</a>(organizationId, CreateChildRequestBody { ... }) -> WithRawResponseTask&lt;ChildOrganizationResponse&gt;</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Create a child organization by cloning the parent and overriding specified fields. An 8-digit numeric ID is generated automatically. The name is required, must contain at least two letters or numbers, and may contain only letters, numbers, and spaces.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```csharp
-await client.Organizations.Children.CreateAsync(
-    "organizationId",
-    new CreateChildRequestBody
-    {
-        Data = new CreateChildRequestData
-        {
-            Type = "organization",
-            Attributes = new CreateChildAttributes { Name = "name" },
-        },
-    }
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**organizationId:** `string` — Unique identifier of the parent organization
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `CreateChildRequestBody` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.Organizations.Children.<a href="/src/KardFinancial/Organizations/Children/ChildrenClient.cs">GetAsync</a>(organizationId, childId) -> WithRawResponseTask&lt;ChildOrganizationResponse&gt;</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Retrieve a specific child organization
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```csharp
-await client.Organizations.Children.GetAsync("organizationId", "childId");
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**organizationId:** `string` — Unique identifier of the parent organization
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**childId:** `string` — Unique identifier of the child organization
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.Organizations.Children.<a href="/src/KardFinancial/Organizations/Children/ChildrenClient.cs">UpdateAsync</a>(organizationId, childId, UpdateChildRequestBody { ... }) -> WithRawResponseTask&lt;ChildOrganizationResponse&gt;</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Update a child organization. Only the name can be changed.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```csharp
-await client.Organizations.Children.UpdateAsync(
-    "organizationId",
-    "childId",
-    new UpdateChildRequestBody
-    {
-        Data = new UpdateChildRequestData
-        {
-            Type = "organization",
-            Attributes = new UpdateChildAttributes(),
-        },
-    }
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**organizationId:** `string` — Unique identifier of the parent organization
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**childId:** `string` — Unique identifier of the child organization
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `UpdateChildRequestBody` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.Organizations.Children.<a href="/src/KardFinancial/Organizations/Children/ChildrenClient.cs">DeleteAsync</a>(organizationId, childId) -> WithRawResponseTask&lt;DeleteResourceResponse&gt;</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Delete a child organization
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```csharp
-await client.Organizations.Children.DeleteAsync("organizationId", "childId");
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**organizationId:** `string` — Unique identifier of the parent organization
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**childId:** `string` — Unique identifier of the child organization
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## ContentStrategies
-<details><summary><code>client.Organizations.ContentStrategies.<a href="/src/KardFinancial/Organizations/ContentStrategies/ContentStrategiesClient.cs">CreateAsync</a>(organizationId, CreateContentStrategyRequestBody { ... }) -> WithRawResponseTask&lt;ContentStrategyResponse&gt;</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Create a content strategy for the organization. The strategy name must be unique within the organization.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```csharp
-await client.Organizations.ContentStrategies.CreateAsync(
-    "org-123",
-    new CreateContentStrategyRequestBody
-    {
-        Data = new CreateContentStrategyRequestData
-        {
-            Type = "contentStrategy",
-            Attributes = new CreateContentStrategyAttributes
-            {
-                Name = "Featured Travel",
-                Sort = ContentStrategySort.HighestCashback,
-                Filters = new ContentStrategyFilters
-                {
-                    OfferFeatures = new List<OfferFeatures>() { OfferFeatures.Interactive },
-                },
-                Categories = new List<CategoryOption>() { CategoryOption.Travel },
-                CategoryExclusions = new List<CategoryOption>() { CategoryOption.Gas },
-                MerchantExclusions = new List<string>() { "merchant-abc" },
-            },
-        },
-    }
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**organizationId:** `string` — Unique identifier of the organization
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `CreateContentStrategyRequestBody` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.Organizations.ContentStrategies.<a href="/src/KardFinancial/Organizations/ContentStrategies/ContentStrategiesClient.cs">ListAsync</a>(organizationId, ListContentStrategiesRequest { ... }) -> WithRawResponseTask&lt;ContentStrategyListResponse&gt;</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-List content strategies belonging to the authenticated organization
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```csharp
-await client.Organizations.ContentStrategies.ListAsync(
-    "organizationId",
-    new ListContentStrategiesRequest()
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**organizationId:** `string` — Unique identifier of the organization
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `ListContentStrategiesRequest` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.Organizations.ContentStrategies.<a href="/src/KardFinancial/Organizations/ContentStrategies/ContentStrategiesClient.cs">GetAsync</a>(organizationId, contentStrategyId) -> WithRawResponseTask&lt;ContentStrategyResponse&gt;</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Retrieve a specific content strategy
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```csharp
-await client.Organizations.ContentStrategies.GetAsync("organizationId", "contentStrategyId");
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**organizationId:** `string` — Unique identifier of the organization
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**contentStrategyId:** `string` — Unique identifier of the content strategy (UUID v7)
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.Organizations.ContentStrategies.<a href="/src/KardFinancial/Organizations/ContentStrategies/ContentStrategiesClient.cs">UpdateAsync</a>(organizationId, contentStrategyId, UpdateContentStrategyRequestBody { ... }) -> WithRawResponseTask&lt;ContentStrategyResponse&gt;</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Replace a content strategy. All fields must be provided; any omitted attribute is treated as cleared.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```csharp
-await client.Organizations.ContentStrategies.UpdateAsync(
-    "organizationId",
-    "contentStrategyId",
-    new UpdateContentStrategyRequestBody
-    {
-        Data = new UpdateContentStrategyRequestData
-        {
-            Type = "contentStrategy",
-            Attributes = new UpdateContentStrategyAttributes
-            {
-                Name = "name",
-                Filters = new ContentStrategyFilters(),
-                Categories = new List<CategoryOption>()
-                {
-                    CategoryOption.ArtsEntertainment,
-                    CategoryOption.ArtsEntertainment,
-                },
-                CategoryExclusions = new List<CategoryOption>()
-                {
-                    CategoryOption.ArtsEntertainment,
-                    CategoryOption.ArtsEntertainment,
-                },
-                MerchantExclusions = new List<string>()
-                {
-                    "merchantExclusions",
-                    "merchantExclusions",
-                },
-            },
-        },
-    }
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**organizationId:** `string` — Unique identifier of the organization
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**contentStrategyId:** `string` — Unique identifier of the content strategy (UUID v7)
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `UpdateContentStrategyRequestBody` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.Organizations.ContentStrategies.<a href="/src/KardFinancial/Organizations/ContentStrategies/ContentStrategiesClient.cs">DeleteAsync</a>(organizationId, contentStrategyId) -> WithRawResponseTask&lt;DeleteResourceResponse&gt;</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Delete a content strategy. Returns 409 if the strategy is still referenced by another resource.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```csharp
-await client.Organizations.ContentStrategies.DeleteAsync("organizationId", "contentStrategyId");
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**organizationId:** `string` — Unique identifier of the organization
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**contentStrategyId:** `string` — Unique identifier of the content strategy (UUID v7)
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## Placements
-<details><summary><code>client.Organizations.Placements.<a href="/src/KardFinancial/Organizations/Placements/PlacementsClient.cs">CreateAsync</a>(organizationId, CreatePlacementRequestBody { ... }) -> WithRawResponseTask&lt;PlacementFormatUnion&gt;</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Create a placement for the organization. Use type "placement" for standard placements (requires name and availableSlots), "placementPushNotification" for push-notification placements (requires name and cadence; availableSlots is automatically set to 1), "placementEmail" for email placements (requires name, cadence, and availableSlots), "placementBatchActivation" for batch-activation placements (requires name, refreshInterval, and slots), or "placementGroup" for group placements (requires name and slots).
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```csharp
-await client.Organizations.Placements.CreateAsync(
-    "org-123",
-    new CreatePlacementRequestBody
-    {
-        Data = new CreatePlacementDataUnion(
-            new CreatePlacementDataUnion.Placement(
-                new CreateStandardPlacementData
-                {
-                    Attributes = new CreateStandardAttributes
-                    {
-                        Name = "Homepage Banner",
-                        AvailableSlots = 5,
-                    },
-                }
-            )
-        ),
-    }
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**organizationId:** `string` — Unique identifier of the organization
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `CreatePlacementRequestBody` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.Organizations.Placements.<a href="/src/KardFinancial/Organizations/Placements/PlacementsClient.cs">ListAsync</a>(organizationId, ListPlacementsRequest { ... }) -> WithRawResponseTask&lt;PlacementListResponse&gt;</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-List placements belonging to the authenticated organization
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```csharp
-await client.Organizations.Placements.ListAsync("organizationId", new ListPlacementsRequest());
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**organizationId:** `string` — Unique identifier of the organization
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `ListPlacementsRequest` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.Organizations.Placements.<a href="/src/KardFinancial/Organizations/Placements/PlacementsClient.cs">GetAsync</a>(organizationId, placementId, GetPlacementRequest { ... }) -> WithRawResponseTask&lt;PlacementResource&gt;</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Retrieve a specific placement
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```csharp
-await client.Organizations.Placements.GetAsync(
-    "organizationId",
-    "placementId",
-    new GetPlacementRequest()
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**organizationId:** `string` — Unique identifier of the organization
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**placementId:** `string` — Unique identifier of the placement (UUID v7)
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `GetPlacementRequest` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.Organizations.Placements.<a href="/src/KardFinancial/Organizations/Placements/PlacementsClient.cs">UpdateAsync</a>(organizationId, placementId, UpdatePlacementRequestBody { ... }) -> WithRawResponseTask&lt;PlacementFormatUnion&gt;</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Replace a placement. All fields must be provided. Use type "placement", "placementPushNotification", "placementEmail", "placementBatchActivation", or "placementGroup" to set the placement kind. If the type is "placementPushNotification", availableSlots is automatically set to 1.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```csharp
-await client.Organizations.Placements.UpdateAsync(
-    "organizationId",
-    "placementId",
-    new UpdatePlacementRequestBody
-    {
-        Data = new UpdatePlacementDataUnion(
-            new UpdatePlacementDataUnion.Placement(
-                new UpdateStandardPlacementData
-                {
-                    Attributes = new UpdateStandardAttributes { Name = "name", AvailableSlots = 1 },
-                }
-            )
-        ),
-    }
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**organizationId:** `string` — Unique identifier of the organization
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**placementId:** `string` — Unique identifier of the placement (UUID v7)
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `UpdatePlacementRequestBody` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.Organizations.Placements.<a href="/src/KardFinancial/Organizations/Placements/PlacementsClient.cs">DeleteAsync</a>(organizationId, placementId) -> WithRawResponseTask&lt;DeleteResourceResponse&gt;</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Delete a placement
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```csharp
-await client.Organizations.Placements.DeleteAsync("organizationId", "placementId");
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**organizationId:** `string` — Unique identifier of the organization
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**placementId:** `string` — Unique identifier of the placement (UUID v7)
-    
 </dd>
 </dl>
 </dd>
@@ -1533,7 +217,8 @@ Please use the correct type when calling the endpoint:
 - `coreTransaction`: For transactions from core banking systems with limited card-level data.<br/>
 
 <b>Required scopes:</b> `transaction:write`<br/>
-<b>Note:</b> `Maximum of 500 transactions can be created per request`.
+<b>Note:</b> `Maximum of 500 transactions can be created per request`.<br/>
+<b>Partial acceptance:</b> when ingestion is over capacity, the transactions that could not be queued come back as `429` items in a `207` response, and the rest of the batch is queued. Send only those again, with the same `id`, after the `Retry-After` header. If none of the batch could be queued, the whole response is a `429` that lists each transaction. See [Rate Limits](/2024-10-01/api/integration-guides/rate-limits#partially-accepted-batches).
 </dd>
 </dl>
 </dd>
@@ -1567,6 +252,7 @@ await client.Transactions.CreateAsync(
                             Subtotal = 800,
                             Currency = "USD",
                             Direction = DirectionType.Debit,
+                            Classification = TransactionClassification.Purchase,
                             PaymentType = TransactionPaymentType.Card,
                             Description = "ADVANCEAUTO",
                             Description2 = "ADVANCEAUTO",
@@ -2037,7 +723,6 @@ await client.Users.CreateAsync(
                         Id = "1234567890",
                         Attributes = new UserRequestAttributes
                         {
-                            ZipCode = "11238",
                             EnrolledRewards = new List<EnrolledRewardsType>()
                             {
                                 EnrolledRewardsType.Cardlinked,
@@ -2045,9 +730,27 @@ await client.Users.CreateAsync(
                             Email = "user@example.com",
                             HashedEmail =
                                 "a94a8fe5ccb19ba61c4c0873d391e987982fbbd3e2d8a5b76e45a1d4c4e2e3a1",
-                            PhoneNumber = "+14155552671",
                             BirthYear = "1990",
                             HistoricalTransactionsSent = true,
+                            PhoneNumbers = new List<PhoneNumber>()
+                            {
+                                new PhoneNumber
+                                {
+                                    Number = "+14155552671",
+                                    Type = PhoneNumberType.Mobile,
+                                },
+                                new PhoneNumber
+                                {
+                                    Number = "+12125550188",
+                                    Type = PhoneNumberType.Home,
+                                },
+                            },
+                            PostalCodes = new List<PostalCode>()
+                            {
+                                new PostalCode { Code = "11238", Type = PostalCodeType.Physical },
+                                new PostalCode { Code = "10028", Type = PostalCodeType.Billing },
+                            },
+                            FederatedUserId = "9876543210",
                         },
                     }
                 )
@@ -2078,6 +781,70 @@ await client.Users.CreateAsync(
 <dd>
 
 **request:** `CreateUsersObject` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Users.<a href="/src/KardFinancial/Users/UsersClient.cs">GetAsync</a>(organizationId, userId) -> WithRawResponseTask&lt;UserResponseObject&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Call this endpoint to fetch the details on a specified user.<br/>
+<br/>
+<b>Required scopes:</b>&nbsp;&nbsp;`user:read`
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Users.GetAsync("organization-123", "user-123");
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**organizationId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**userId:** `string` 
     
 </dd>
 </dl>
@@ -2130,7 +897,6 @@ await client.Users.UpdateAsync(
                     Id = "1234567890",
                     Attributes = new UpdateUserRequestAttributes
                     {
-                        ZipCode = "11238",
                         EnrolledRewards = new List<EnrolledRewardsType>()
                         {
                             EnrolledRewardsType.Cardlinked,
@@ -2138,8 +904,26 @@ await client.Users.UpdateAsync(
                         Email = "user@example.com",
                         HashedEmail =
                             "a94a8fe5ccb19ba61c4c0873d391e987982fbbd3e2d8a5b76e45a1d4c4e2e3a1",
-                        PhoneNumber = "+14155552671",
                         BirthYear = "1990",
+                        PhoneNumbers = new List<PhoneNumber>()
+                        {
+                            new PhoneNumber
+                            {
+                                Number = "+14155552671",
+                                Type = PhoneNumberType.Mobile,
+                            },
+                            new PhoneNumber
+                            {
+                                Number = "+12125550188",
+                                Type = PhoneNumberType.Home,
+                            },
+                        },
+                        PostalCodes = new List<PostalCode>()
+                        {
+                            new PostalCode { Code = "11238", Type = PostalCodeType.Physical },
+                            new PostalCode { Code = "10028", Type = PostalCodeType.Billing },
+                        },
+                        FederatedUserId = "9876543210",
                     },
                 }
             )
@@ -2252,7 +1036,8 @@ await client.Users.DeleteAsync("organization-123", "user-123");
 </dl>
 </details>
 
-<details><summary><code>client.Users.<a href="/src/KardFinancial/Users/UsersClient.cs">GetAsync</a>(organizationId, userId) -> WithRawResponseTask&lt;UserResponseObject&gt;</code></summary>
+## Issuers Attributions
+<details><summary><code>client.Issuers.Attributions.<a href="/src/KardFinancial/Issuers/Attributions/AttributionsClient.cs">ListAttributionsAsync</a>(organizationId, ListAttributionsRequest { ... }) -> WithRawResponseTask&lt;ListAttributionsResponse&gt;</code></summary>
 <dl>
 <dd>
 
@@ -2264,9 +1049,13 @@ await client.Users.DeleteAsync("organization-123", "user-123");
 <dl>
 <dd>
 
-Call this endpoint to fetch the details on a specified user.<br/>
-<br/>
-<b>Required scopes:</b>&nbsp;&nbsp;`user:read`
+Retrieve the attribution events Kard stores for transaction matching, newest `eventDate` first.
+These are the activations and impressions that count toward matching, plus every activate and boost
+sent through the CTA endpoints. It is not a log of every impression, view or click.
+
+`filter[startDate]` and `filter[endDate]` are required when `filter[userId]` is not provided, with a window of 31 days at most.
+
+<b>Required scopes:</b> `rewards/attributions.read`
 </dd>
 </dl>
 </dd>
@@ -2281,7 +1070,16 @@ Call this endpoint to fetch the details on a specified user.<br/>
 <dd>
 
 ```csharp
-await client.Users.GetAsync("organization-123", "user-123");
+await client.Issuers.Attributions.ListAttributionsAsync(
+    "organization-123",
+    new ListAttributionsRequest
+    {
+        FilterUserId = "user-123",
+        FilterType = AttributionType.OfferAttribution,
+        FilterEntityId = "offer-456",
+        FilterEventCode = [EventCode.Activate],
+    }
+);
 ```
 </dd>
 </dl>
@@ -2304,7 +1102,1391 @@ await client.Users.GetAsync("organization-123", "user-123");
 <dl>
 <dd>
 
-**userId:** `string` 
+**request:** `ListAttributionsRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Notifications Subscriptions
+<details><summary><code>client.Notifications.Subscriptions.<a href="/src/KardFinancial/Notifications/Subscriptions/SubscriptionsClient.cs">GetAsync</a>(organizationId, GetSubscriptionsRequest { ... }) -> WithRawResponseTask&lt;SubscriptionsResponseObject&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Call this endpoint to fetch the subscriptions of the provided issuer.<br/>
+<b>Required scopes:</b> `notifications:read`
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Notifications.Subscriptions.GetAsync(
+    "organization-123",
+    new GetSubscriptionsRequest()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**organizationId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `GetSubscriptionsRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Notifications.Subscriptions.<a href="/src/KardFinancial/Notifications/Subscriptions/SubscriptionsClient.cs">CreateAsync</a>(organizationId, SubscriptionRequestBody { ... }) -> WithRawResponseTask&lt;CreateSubscriptionsResponseObject&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Call this endpoint to subscribe to notification events.<br/>
+<b>Required scopes:</b> `notifications:write`
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Notifications.Subscriptions.CreateAsync(
+    "organization-123",
+    new SubscriptionRequestBody
+    {
+        Data = new List<SubscriptionRequestUnion>()
+        {
+            new SubscriptionRequestUnion(
+                new SubscriptionRequestUnion.Subscription(
+                    new SubscriptionRequest
+                    {
+                        Attributes = new SubscriptionRequestAttributes
+                        {
+                            EventName = NotificationType.EarnedRewardApproved,
+                            WebhookUrl = "https://webhookUrl.com/post",
+                            Enabled = true,
+                        },
+                    }
+                )
+            ),
+        },
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**organizationId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `SubscriptionRequestBody` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Notifications.Subscriptions.<a href="/src/KardFinancial/Notifications/Subscriptions/SubscriptionsClient.cs">UpdateAsync</a>(organizationId, subscriptionId, UpdateSubscriptionRequestBody { ... }) -> WithRawResponseTask&lt;UpdateSubscriptionsResponseObject&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Call this endpoint to update existing notification subscriptions.<br/>
+<b>Required scopes:</b> `notifications:write`
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Notifications.Subscriptions.UpdateAsync(
+    "organization-123",
+    "subscription-123",
+    new UpdateSubscriptionRequestBody
+    {
+        Data = new UpdateSubscriptionRequestUnion(
+            new UpdateSubscriptionRequestUnion.Subscription(
+                new UpdateSubscriptionRequest
+                {
+                    Attributes = new UpdateSubscriptionRequestAttributes
+                    {
+                        EventName = NotificationType.EarnedRewardApproved,
+                        WebhookUrl = "https://webhookUrl.com/post",
+                        Enabled = true,
+                    },
+                }
+            )
+        ),
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**organizationId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**subscriptionId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `UpdateSubscriptionRequestBody` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Organizations Children
+<details><summary><code>client.Organizations.Children.<a href="/src/KardFinancial/Organizations/Children/ChildrenClient.cs">ListAsync</a>(organizationId, ListChildrenRequest { ... }) -> WithRawResponseTask&lt;ChildOrganizationListResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List child organizations belonging to the authenticated issuer
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Organizations.Children.ListAsync("organizationId", new ListChildrenRequest());
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**organizationId:** `string` — Unique identifier of the parent organization
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `ListChildrenRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Organizations.Children.<a href="/src/KardFinancial/Organizations/Children/ChildrenClient.cs">CreateAsync</a>(organizationId, CreateChildRequestBody { ... }) -> WithRawResponseTask&lt;ChildOrganizationResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a child organization by cloning the parent and overriding specified fields. An 8-digit numeric ID is generated automatically. The name is required, must contain at least two letters or numbers, and may contain only letters, numbers, and spaces.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Organizations.Children.CreateAsync(
+    "organizationId",
+    new CreateChildRequestBody
+    {
+        Data = new CreateChildRequestData
+        {
+            Type = "organization",
+            Attributes = new CreateChildAttributes { Name = "name" },
+        },
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**organizationId:** `string` — Unique identifier of the parent organization
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `CreateChildRequestBody` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Organizations.Children.<a href="/src/KardFinancial/Organizations/Children/ChildrenClient.cs">GetAsync</a>(organizationId, childId) -> WithRawResponseTask&lt;ChildOrganizationResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve a specific child organization
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Organizations.Children.GetAsync("organizationId", "childId");
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**organizationId:** `string` — Unique identifier of the parent organization
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**childId:** `string` — Unique identifier of the child organization
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Organizations.Children.<a href="/src/KardFinancial/Organizations/Children/ChildrenClient.cs">DeleteAsync</a>(organizationId, childId) -> WithRawResponseTask&lt;DeleteResourceResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete a child organization
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Organizations.Children.DeleteAsync("organizationId", "childId");
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**organizationId:** `string` — Unique identifier of the parent organization
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**childId:** `string` — Unique identifier of the child organization
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Organizations.Children.<a href="/src/KardFinancial/Organizations/Children/ChildrenClient.cs">UpdateAsync</a>(organizationId, childId, UpdateChildRequestBody { ... }) -> WithRawResponseTask&lt;ChildOrganizationResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update a child organization. Only the name can be changed.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Organizations.Children.UpdateAsync(
+    "organizationId",
+    "childId",
+    new UpdateChildRequestBody
+    {
+        Data = new UpdateChildRequestData
+        {
+            Type = "organization",
+            Attributes = new UpdateChildAttributes(),
+        },
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**organizationId:** `string` — Unique identifier of the parent organization
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**childId:** `string` — Unique identifier of the child organization
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `UpdateChildRequestBody` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Organizations ContentStrategies
+<details><summary><code>client.Organizations.ContentStrategies.<a href="/src/KardFinancial/Organizations/ContentStrategies/ContentStrategiesClient.cs">ListAsync</a>(organizationId, ListContentStrategiesRequest { ... }) -> WithRawResponseTask&lt;ContentStrategyListResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List content strategies belonging to the authenticated organization
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Organizations.ContentStrategies.ListAsync(
+    "organizationId",
+    new ListContentStrategiesRequest()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**organizationId:** `string` — Unique identifier of the organization
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `ListContentStrategiesRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Organizations.ContentStrategies.<a href="/src/KardFinancial/Organizations/ContentStrategies/ContentStrategiesClient.cs">CreateAsync</a>(organizationId, CreateContentStrategyRequestBody { ... }) -> WithRawResponseTask&lt;ContentStrategyResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a content strategy for the organization. The strategy name must be unique within the organization.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Organizations.ContentStrategies.CreateAsync(
+    "org-123",
+    new CreateContentStrategyRequestBody
+    {
+        Data = new CreateContentStrategyRequestData
+        {
+            Type = "contentStrategy",
+            Attributes = new CreateContentStrategyAttributes
+            {
+                Name = "Featured Travel",
+                Sort = ContentStrategySort.HighestCashback,
+                Filters = new ContentStrategyFilters
+                {
+                    Merchants = new List<string>() { "merchant-123" },
+                    OfferFeatures = new List<OfferFeatures>() { OfferFeatures.Interactive },
+                },
+                Categories = new List<CategoryOption>() { CategoryOption.Travel },
+                CategoryExclusions = new List<CategoryOption>() { CategoryOption.Gas },
+                MerchantExclusions = new List<string>() { "merchant-abc" },
+            },
+        },
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**organizationId:** `string` — Unique identifier of the organization
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `CreateContentStrategyRequestBody` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Organizations.ContentStrategies.<a href="/src/KardFinancial/Organizations/ContentStrategies/ContentStrategiesClient.cs">GetAsync</a>(organizationId, contentStrategyId) -> WithRawResponseTask&lt;ContentStrategyResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve a specific content strategy
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Organizations.ContentStrategies.GetAsync("organizationId", "contentStrategyId");
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**organizationId:** `string` — Unique identifier of the organization
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**contentStrategyId:** `string` — Unique identifier of the content strategy (UUID v7)
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Organizations.ContentStrategies.<a href="/src/KardFinancial/Organizations/ContentStrategies/ContentStrategiesClient.cs">UpdateAsync</a>(organizationId, contentStrategyId, UpdateContentStrategyRequestBody { ... }) -> WithRawResponseTask&lt;ContentStrategyResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Replace a content strategy. All fields must be provided; any omitted attribute is treated as cleared.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Organizations.ContentStrategies.UpdateAsync(
+    "organizationId",
+    "contentStrategyId",
+    new UpdateContentStrategyRequestBody
+    {
+        Data = new UpdateContentStrategyRequestData
+        {
+            Type = "contentStrategy",
+            Attributes = new UpdateContentStrategyAttributes
+            {
+                Name = "name",
+                Filters = new ContentStrategyFilters(),
+                Categories = new List<CategoryOption>() { CategoryOption.ArtsEntertainment },
+                CategoryExclusions = new List<CategoryOption>()
+                {
+                    CategoryOption.ArtsEntertainment,
+                },
+                MerchantExclusions = new List<string>() { "merchantExclusions" },
+            },
+        },
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**organizationId:** `string` — Unique identifier of the organization
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**contentStrategyId:** `string` — Unique identifier of the content strategy (UUID v7)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `UpdateContentStrategyRequestBody` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Organizations.ContentStrategies.<a href="/src/KardFinancial/Organizations/ContentStrategies/ContentStrategiesClient.cs">DeleteAsync</a>(organizationId, contentStrategyId) -> WithRawResponseTask&lt;DeleteResourceResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete a content strategy. Returns 409 if the strategy is still referenced by another resource.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Organizations.ContentStrategies.DeleteAsync("organizationId", "contentStrategyId");
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**organizationId:** `string` — Unique identifier of the organization
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**contentStrategyId:** `string` — Unique identifier of the content strategy (UUID v7)
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Organizations Placements
+<details><summary><code>client.Organizations.Placements.<a href="/src/KardFinancial/Organizations/Placements/PlacementsClient.cs">ListAsync</a>(organizationId, ListPlacementsRequest { ... }) -> WithRawResponseTask&lt;PlacementListResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List placements belonging to the authenticated organization
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Organizations.Placements.ListAsync("organizationId", new ListPlacementsRequest());
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**organizationId:** `string` — Unique identifier of the organization
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `ListPlacementsRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Organizations.Placements.<a href="/src/KardFinancial/Organizations/Placements/PlacementsClient.cs">CreateAsync</a>(organizationId, CreatePlacementRequestBody { ... }) -> WithRawResponseTask&lt;PlacementFormatUnion&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a placement for the organization. Use type "placement" for standard placements (requires name and availableSlots), "placementPushNotification" for push-notification placements (requires name and cadence; availableSlots is automatically set to 1), "placementEmail" for email placements (requires name, cadence, and availableSlots), "placementBatchActivation" for batch-activation placements (requires name, refreshInterval, and slots), or "placementGroup" for group placements (requires name and slots).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Organizations.Placements.CreateAsync(
+    "org-123",
+    new CreatePlacementRequestBody
+    {
+        Data = new CreatePlacementDataUnion(
+            new CreatePlacementDataUnion.Placement(
+                new CreateStandardPlacementData
+                {
+                    Attributes = new CreateStandardAttributes
+                    {
+                        Name = "Homepage Banner",
+                        AvailableSlots = 5,
+                    },
+                }
+            )
+        ),
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**organizationId:** `string` — Unique identifier of the organization
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `CreatePlacementRequestBody` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Organizations.Placements.<a href="/src/KardFinancial/Organizations/Placements/PlacementsClient.cs">GetAsync</a>(organizationId, placementId, GetPlacementRequest { ... }) -> WithRawResponseTask&lt;PlacementResource&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve a specific placement
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Organizations.Placements.GetAsync(
+    "organizationId",
+    "placementId",
+    new GetPlacementRequest()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**organizationId:** `string` — Unique identifier of the organization
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**placementId:** `string` — Unique identifier of the placement (UUID v7)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `GetPlacementRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Organizations.Placements.<a href="/src/KardFinancial/Organizations/Placements/PlacementsClient.cs">UpdateAsync</a>(organizationId, placementId, UpdatePlacementRequestBody { ... }) -> WithRawResponseTask&lt;PlacementFormatUnion&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Replace a placement. All fields must be provided. Use type "placement", "placementPushNotification", "placementEmail", "placementBatchActivation", or "placementGroup" to set the placement kind. If the type is "placementPushNotification", availableSlots is automatically set to 1.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Organizations.Placements.UpdateAsync(
+    "organizationId",
+    "placementId",
+    new UpdatePlacementRequestBody
+    {
+        Data = new UpdatePlacementDataUnion(
+            new UpdatePlacementDataUnion.Placement(
+                new UpdateStandardPlacementData
+                {
+                    Attributes = new UpdateStandardAttributes { Name = "name", AvailableSlots = 1 },
+                }
+            )
+        ),
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**organizationId:** `string` — Unique identifier of the organization
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**placementId:** `string` — Unique identifier of the placement (UUID v7)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `UpdatePlacementRequestBody` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Organizations.Placements.<a href="/src/KardFinancial/Organizations/Placements/PlacementsClient.cs">DeleteAsync</a>(organizationId, placementId) -> WithRawResponseTask&lt;DeleteResourceResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete a placement
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Organizations.Placements.DeleteAsync("organizationId", "placementId");
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**organizationId:** `string` — Unique identifier of the organization
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**placementId:** `string` — Unique identifier of the placement (UUID v7)
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Organizations.Placements.<a href="/src/KardFinancial/Organizations/Placements/PlacementsClient.cs">CreateOnDemandAsync</a>(organizationId, CreateOnDemandPlacementRequestBody { ... }) -> WithRawResponseTask&lt;OnDemandPlacementResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Fire a one-off ad-hoc push or email notification batch for the organization without a persistent placement. Pin the audience with exactly one of `placementId` or `offerIds` (supplying both or neither is rejected). Rate limited to once per 24 hours per issuer: a request inside the window returns 429 with a `Retry-After` header indicating how many seconds to wait. On success the workflow is triggered and a 202 is returned with the recorded request id.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Organizations.Placements.CreateOnDemandAsync(
+    "org-123",
+    new CreateOnDemandPlacementRequestBody
+    {
+        Data = new CreateOnDemandPlacementData
+        {
+            Type = "placementOnDemand",
+            Attributes = new CreateOnDemandPlacementAttributes
+            {
+                Medium = OnDemandMedium.Push,
+                PlacementId = "01961e5a-b74c-7d42-8456-d3a1f2c90e71",
+            },
+        },
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**organizationId:** `string` — Unique identifier of the organization
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `CreateOnDemandPlacementRequestBody` 
     
 </dd>
 </dl>
@@ -2698,7 +2880,7 @@ await client.Users.Attributions.ActivatePlacementSlotAsync(
 </dl>
 </details>
 
-## WebView
+## Users Auth
 <details><summary><code>client.Users.Auth.<a href="/src/KardFinancial/Users/Auth/AuthClient.cs">GetWebViewTokenAsync</a>(organizationId, userId) -> WithRawResponseTask&lt;WebViewTokenResponse&gt;</code></summary>
 <dl>
 <dd>
@@ -2761,7 +2943,7 @@ await client.Users.Auth.GetWebViewTokenAsync("organization-123", "user-123");
 </dl>
 </details>
 
-## Rewards
+## Users Rewards
 <details><summary><code>client.Users.Rewards.<a href="/src/KardFinancial/Users/Rewards/RewardsClient.cs">OffersAsync</a>(organizationId, userId, GetOffersByUserRequest { ... }) -> WithRawResponseTask&lt;OffersResponseObject&gt;</code></summary>
 <dl>
 <dd>

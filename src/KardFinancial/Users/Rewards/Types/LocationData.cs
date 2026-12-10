@@ -28,7 +28,7 @@ public record LocationData : IJsonOnDeserialized
     /// Related resources to the offer
     /// </summary>
     [JsonPropertyName("relationships")]
-    public LocationRelationships? Relationships { get; set; }
+    public OfferRelationship? Relationships { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();

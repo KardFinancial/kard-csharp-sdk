@@ -89,11 +89,11 @@ public partial class OrganizationsClient : IOrganizationsClient
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                     case 403:
-                        throw new ForbiddenError(
-                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
-                        );
+                        throw new ForbiddenError(JsonUtils.Deserialize<object>(responseBody));
                     case 404:
-                        throw new DoesNotExistError(
+                        throw new NotFoundError(JsonUtils.Deserialize<ErrorResponse>(responseBody));
+                    case 429:
+                        throw new TooManyRequestsError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                     case 500:

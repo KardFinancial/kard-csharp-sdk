@@ -31,7 +31,6 @@ public class CreateTest : BaseMockServerTest
                 "name": "name",
                 "externalId": "externalId",
                 "bins": [
-                  "bins",
                   "bins"
                 ]
               }
@@ -43,6 +42,7 @@ public class CreateTest : BaseMockServerTest
                 WireMock
                     .RequestBuilders.Request.Create()
                     .WithPath("/v2/issuers/organizationId/children")
+                    .WithHeader("Content-Type", "application/json")
                     .UsingPost()
                     .WithBodyAsJson(requestJson)
             )

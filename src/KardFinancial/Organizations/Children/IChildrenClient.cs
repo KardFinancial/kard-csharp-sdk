@@ -35,22 +35,22 @@ public partial interface IChildrenClient
     );
 
     /// <summary>
+    /// Delete a child organization
+    /// </summary>
+    WithRawResponseTask<DeleteResourceResponse> DeleteAsync(
+        string organizationId,
+        string childId,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// Update a child organization. Only the name can be changed.
     /// </summary>
     WithRawResponseTask<ChildOrganizationResponse> UpdateAsync(
         string organizationId,
         string childId,
         UpdateChildRequestBody request,
-        RequestOptions? options = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>
-    /// Delete a child organization
-    /// </summary>
-    WithRawResponseTask<DeleteResourceResponse> DeleteAsync(
-        string organizationId,
-        string childId,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     );

@@ -21,15 +21,12 @@ public class UpdateTest : BaseMockServerTest
                   "name": "name",
                   "filters": {},
                   "categories": [
-                    "Arts & Entertainment",
                     "Arts & Entertainment"
                   ],
                   "categoryExclusions": [
-                    "Arts & Entertainment",
                     "Arts & Entertainment"
                   ],
                   "merchantExclusions": [
-                    "merchantExclusions",
                     "merchantExclusions"
                   ]
                 }
@@ -47,32 +44,28 @@ public class UpdateTest : BaseMockServerTest
                 "sort": "NEWLY_LIVE",
                 "filters": {
                   "categories": [
-                    "categories",
                     "categories"
                   ],
                   "categoryExclusions": [
-                    "categoryExclusions",
                     "categoryExclusions"
                   ],
+                  "merchants": [
+                    "merchants"
+                  ],
                   "merchantExclusions": [
-                    "merchantExclusions",
                     "merchantExclusions"
                   ],
                   "offerFeatures": [
-                    "INTERACTIVE",
                     "INTERACTIVE"
                   ]
                 },
                 "categories": [
-                  "Arts & Entertainment",
                   "Arts & Entertainment"
                 ],
                 "categoryExclusions": [
-                  "Arts & Entertainment",
                   "Arts & Entertainment"
                 ],
                 "merchantExclusions": [
-                  "merchantExclusions",
                   "merchantExclusions"
                 ]
               }
@@ -84,6 +77,7 @@ public class UpdateTest : BaseMockServerTest
                 WireMock
                     .RequestBuilders.Request.Create()
                     .WithPath("/v2/issuers/organizationId/contentStrategies/contentStrategyId")
+                    .WithHeader("Content-Type", "application/json")
                     .UsingPut()
                     .WithBodyAsJson(requestJson)
             )
@@ -109,18 +103,12 @@ public class UpdateTest : BaseMockServerTest
                         Categories = new List<CategoryOption>()
                         {
                             CategoryOption.ArtsEntertainment,
-                            CategoryOption.ArtsEntertainment,
                         },
                         CategoryExclusions = new List<CategoryOption>()
                         {
                             CategoryOption.ArtsEntertainment,
-                            CategoryOption.ArtsEntertainment,
                         },
-                        MerchantExclusions = new List<string>()
-                        {
-                            "merchantExclusions",
-                            "merchantExclusions",
-                        },
+                        MerchantExclusions = new List<string>() { "merchantExclusions" },
                     },
                 },
             }

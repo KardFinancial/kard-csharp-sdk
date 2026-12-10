@@ -13,7 +13,7 @@ public record CategoryRelationship : IJsonOnDeserialized
         new Dictionary<string, JsonElement>();
 
     [JsonPropertyName("data")]
-    public IEnumerable<CategoryData> Data { get; set; } = new List<CategoryData>();
+    public IEnumerable<CategoryIdentifier> Data { get; set; } = new List<CategoryIdentifier>();
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();

@@ -14,8 +14,11 @@ public record NotificationMetadata : IJsonOnDeserialized
     [JsonPropertyName("issuerId")]
     public required string IssuerId { get; set; }
 
+    /// <summary>
+    /// Issuer name, used as a fallback to pick the signing secret. Optional, the secret is looked up by `issuerId` first.
+    /// </summary>
     [JsonPropertyName("issuerName")]
-    public required string IssuerName { get; set; }
+    public string? IssuerName { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();

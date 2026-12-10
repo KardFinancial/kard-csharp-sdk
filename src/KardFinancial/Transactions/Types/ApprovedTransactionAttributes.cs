@@ -35,6 +35,12 @@ public record ApprovedTransactionAttributes : IJsonOnDeserialized
     [JsonPropertyName("transactionTimestamp")]
     public required DateTime TransactionTimestamp { get; set; }
 
+    /// <summary>
+    /// Post experience survey URL, if available. This will be present for rewards associated with local offers.
+    /// </summary>
+    [JsonPropertyName("surveyUrl")]
+    public string? SurveyUrl { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 

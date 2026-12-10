@@ -28,6 +28,12 @@ public record ContentStrategyFilters : IJsonOnDeserialized
     public IEnumerable<string>? CategoryExclusions { get; set; }
 
     /// <summary>
+    /// Merchant IDs to include
+    /// </summary>
+    [JsonPropertyName("merchants")]
+    public IEnumerable<string>? Merchants { get; set; }
+
+    /// <summary>
     /// Merchant IDs to exclude
     /// </summary>
     [JsonPropertyName("merchantExclusions")]

@@ -13,106 +13,6 @@ public partial class PlacementsClient : IPlacementsClient
         _client = client;
     }
 
-    private async Task<WithRawResponse<PlacementFormatUnion>> CreateAsyncCore(
-        string organizationId,
-        CreatePlacementRequestBody request,
-        RequestOptions? options = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var _headers = await new KardFinancial.Core.HeadersBuilder.Builder()
-            .Add(_client.Options.Headers)
-            .Add(_client.Options.AdditionalHeaders)
-            .Add(options?.AdditionalHeaders)
-            .BuildAsync()
-            .ConfigureAwait(false);
-        var response = await _client
-            .SendRequestAsync(
-                new JsonRequest
-                {
-                    Method = HttpMethod.Post,
-                    Path = string.Format(
-                        "v2/issuers/{0}/placements",
-                        ValueConvert.ToPathParameterString(organizationId)
-                    ),
-                    Body = request,
-                    Headers = _headers,
-                    Options = options,
-                },
-                cancellationToken
-            )
-            .ConfigureAwait(false);
-        if (response.StatusCode is >= 200 and < 400)
-        {
-            var responseBody = await response
-                .Raw.Content.ReadAsStringAsync(cancellationToken)
-                .ConfigureAwait(false);
-            try
-            {
-                var responseData = JsonUtils.Deserialize<PlacementFormatUnion>(responseBody)!;
-                return new WithRawResponse<PlacementFormatUnion>()
-                {
-                    Data = responseData,
-                    RawResponse = new RawResponse()
-                    {
-                        StatusCode = response.Raw.StatusCode,
-                        Url = response.Raw.RequestMessage?.RequestUri ?? new Uri("about:blank"),
-                        Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
-                    },
-                };
-            }
-            catch (JsonException e)
-            {
-                throw new KardApiException(
-                    "Failed to deserialize response",
-                    response.StatusCode,
-                    responseBody,
-                    e
-                );
-            }
-        }
-        {
-            var responseBody = await response
-                .Raw.Content.ReadAsStringAsync(cancellationToken)
-                .ConfigureAwait(false);
-            try
-            {
-                switch (response.StatusCode)
-                {
-                    case 401:
-                        throw new UnauthorizedError(
-                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
-                        );
-                    case 403:
-                        throw new ForbiddenError(
-                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
-                        );
-                    case 400:
-                        throw new InvalidRequest(
-                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
-                        );
-                    case 404:
-                        throw new DoesNotExistError(
-                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
-                        );
-                    case 500:
-                        throw new InternalServerError(
-                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
-                        );
-                }
-            }
-            catch (JsonException)
-            {
-                // unable to map error response, throwing generic error
-            }
-            throw new KardApiException(
-                $"Error with status code {response.StatusCode}",
-                response.StatusCode,
-                responseBody
-            );
-        }
-    }
-
     private async Task<WithRawResponse<PlacementListResponse>> ListAsyncCore(
         string organizationId,
         ListPlacementsRequest request,
@@ -188,20 +88,121 @@ public partial class PlacementsClient : IPlacementsClient
             {
                 switch (response.StatusCode)
                 {
+                    case 400:
+                        throw new BadRequestError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
                     case 401:
                         throw new UnauthorizedError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                     case 403:
-                        throw new ForbiddenError(
-                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
-                        );
-                    case 400:
-                        throw new InvalidRequest(
-                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
-                        );
+                        throw new ForbiddenError(JsonUtils.Deserialize<object>(responseBody));
                     case 404:
-                        throw new DoesNotExistError(
+                        throw new NotFoundError(JsonUtils.Deserialize<ErrorResponse>(responseBody));
+                    case 429:
+                        throw new TooManyRequestsError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
+                    case 500:
+                        throw new InternalServerError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
+                }
+            }
+            catch (JsonException)
+            {
+                // unable to map error response, throwing generic error
+            }
+            throw new KardApiException(
+                $"Error with status code {response.StatusCode}",
+                response.StatusCode,
+                responseBody
+            );
+        }
+    }
+
+    private async Task<WithRawResponse<PlacementFormatUnion>> CreateAsyncCore(
+        string organizationId,
+        CreatePlacementRequestBody request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var _headers = await new KardFinancial.Core.HeadersBuilder.Builder()
+            .Add(_client.Options.Headers)
+            .Add(_client.Options.AdditionalHeaders)
+            .Add(options?.AdditionalHeaders)
+            .BuildAsync()
+            .ConfigureAwait(false);
+        var response = await _client
+            .SendRequestAsync(
+                new JsonRequest
+                {
+                    Method = HttpMethod.Post,
+                    Path = string.Format(
+                        "v2/issuers/{0}/placements",
+                        ValueConvert.ToPathParameterString(organizationId)
+                    ),
+                    Body = request,
+                    Headers = _headers,
+                    ContentType = "application/json",
+                    Options = options,
+                },
+                cancellationToken
+            )
+            .ConfigureAwait(false);
+        if (response.StatusCode is >= 200 and < 400)
+        {
+            var responseBody = await response
+                .Raw.Content.ReadAsStringAsync(cancellationToken)
+                .ConfigureAwait(false);
+            try
+            {
+                var responseData = JsonUtils.Deserialize<PlacementFormatUnion>(responseBody)!;
+                return new WithRawResponse<PlacementFormatUnion>()
+                {
+                    Data = responseData,
+                    RawResponse = new RawResponse()
+                    {
+                        StatusCode = response.Raw.StatusCode,
+                        Url = response.Raw.RequestMessage?.RequestUri ?? new Uri("about:blank"),
+                        Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
+                    },
+                };
+            }
+            catch (JsonException e)
+            {
+                throw new KardApiException(
+                    "Failed to deserialize response",
+                    response.StatusCode,
+                    responseBody,
+                    e
+                );
+            }
+        }
+        {
+            var responseBody = await response
+                .Raw.Content.ReadAsStringAsync(cancellationToken)
+                .ConfigureAwait(false);
+            try
+            {
+                switch (response.StatusCode)
+                {
+                    case 400:
+                        throw new BadRequestError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
+                    case 401:
+                        throw new UnauthorizedError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
+                    case 403:
+                        throw new ForbiddenError(JsonUtils.Deserialize<object>(responseBody));
+                    case 404:
+                        throw new NotFoundError(JsonUtils.Deserialize<ErrorResponse>(responseBody));
+                    case 429:
+                        throw new TooManyRequestsError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                     case 500:
@@ -299,11 +300,11 @@ public partial class PlacementsClient : IPlacementsClient
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                     case 403:
-                        throw new ForbiddenError(
-                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
-                        );
+                        throw new ForbiddenError(JsonUtils.Deserialize<object>(responseBody));
                     case 404:
-                        throw new DoesNotExistError(
+                        throw new NotFoundError(JsonUtils.Deserialize<ErrorResponse>(responseBody));
+                    case 429:
+                        throw new TooManyRequestsError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                     case 500:
@@ -350,6 +351,7 @@ public partial class PlacementsClient : IPlacementsClient
                     ),
                     Body = request,
                     Headers = _headers,
+                    ContentType = "application/json",
                     Options = options,
                 },
                 cancellationToken
@@ -392,20 +394,20 @@ public partial class PlacementsClient : IPlacementsClient
             {
                 switch (response.StatusCode)
                 {
+                    case 400:
+                        throw new BadRequestError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
                     case 401:
                         throw new UnauthorizedError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                     case 403:
-                        throw new ForbiddenError(
-                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
-                        );
-                    case 400:
-                        throw new InvalidRequest(
-                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
-                        );
+                        throw new ForbiddenError(JsonUtils.Deserialize<object>(responseBody));
                     case 404:
-                        throw new DoesNotExistError(
+                        throw new NotFoundError(JsonUtils.Deserialize<ErrorResponse>(responseBody));
+                    case 429:
+                        throw new TooManyRequestsError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                     case 500:
@@ -497,11 +499,11 @@ public partial class PlacementsClient : IPlacementsClient
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                     case 403:
-                        throw new ForbiddenError(
-                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
-                        );
+                        throw new ForbiddenError(JsonUtils.Deserialize<object>(responseBody));
                     case 404:
-                        throw new DoesNotExistError(
+                        throw new NotFoundError(JsonUtils.Deserialize<ErrorResponse>(responseBody));
+                    case 429:
+                        throw new TooManyRequestsError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                     case 500:
@@ -520,6 +522,125 @@ public partial class PlacementsClient : IPlacementsClient
                 responseBody
             );
         }
+    }
+
+    private async Task<WithRawResponse<OnDemandPlacementResponse>> CreateOnDemandAsyncCore(
+        string organizationId,
+        CreateOnDemandPlacementRequestBody request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var _headers = await new KardFinancial.Core.HeadersBuilder.Builder()
+            .Add(_client.Options.Headers)
+            .Add(_client.Options.AdditionalHeaders)
+            .Add(options?.AdditionalHeaders)
+            .BuildAsync()
+            .ConfigureAwait(false);
+        var response = await _client
+            .SendRequestAsync(
+                new JsonRequest
+                {
+                    Method = HttpMethod.Post,
+                    Path = string.Format(
+                        "v2/issuers/{0}/placements/onDemand",
+                        ValueConvert.ToPathParameterString(organizationId)
+                    ),
+                    Body = request,
+                    Headers = _headers,
+                    ContentType = "application/json",
+                    Options = options,
+                },
+                cancellationToken
+            )
+            .ConfigureAwait(false);
+        if (response.StatusCode is >= 200 and < 400)
+        {
+            var responseBody = await response
+                .Raw.Content.ReadAsStringAsync(cancellationToken)
+                .ConfigureAwait(false);
+            try
+            {
+                var responseData = JsonUtils.Deserialize<OnDemandPlacementResponse>(responseBody)!;
+                return new WithRawResponse<OnDemandPlacementResponse>()
+                {
+                    Data = responseData,
+                    RawResponse = new RawResponse()
+                    {
+                        StatusCode = response.Raw.StatusCode,
+                        Url = response.Raw.RequestMessage?.RequestUri ?? new Uri("about:blank"),
+                        Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
+                    },
+                };
+            }
+            catch (JsonException e)
+            {
+                throw new KardApiException(
+                    "Failed to deserialize response",
+                    response.StatusCode,
+                    responseBody,
+                    e
+                );
+            }
+        }
+        {
+            var responseBody = await response
+                .Raw.Content.ReadAsStringAsync(cancellationToken)
+                .ConfigureAwait(false);
+            try
+            {
+                switch (response.StatusCode)
+                {
+                    case 400:
+                        throw new BadRequestError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
+                    case 401:
+                        throw new UnauthorizedError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
+                    case 403:
+                        throw new ForbiddenError(JsonUtils.Deserialize<object>(responseBody));
+                    case 404:
+                        throw new NotFoundError(JsonUtils.Deserialize<ErrorResponse>(responseBody));
+                    case 429:
+                        throw new TooManyRequestsError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
+                    case 500:
+                        throw new InternalServerError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
+                }
+            }
+            catch (JsonException)
+            {
+                // unable to map error response, throwing generic error
+            }
+            throw new KardApiException(
+                $"Error with status code {response.StatusCode}",
+                response.StatusCode,
+                responseBody
+            );
+        }
+    }
+
+    /// <summary>
+    /// List placements belonging to the authenticated organization
+    /// </summary>
+    /// <example><code>
+    /// await client.Organizations.Placements.ListAsync("organizationId", new ListPlacementsRequest());
+    /// </code></example>
+    public WithRawResponseTask<PlacementListResponse> ListAsync(
+        string organizationId,
+        ListPlacementsRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        return new WithRawResponseTask<PlacementListResponse>(
+            ListAsyncCore(organizationId, request, options, cancellationToken)
+        );
     }
 
     /// <summary>
@@ -554,24 +675,6 @@ public partial class PlacementsClient : IPlacementsClient
     {
         return new WithRawResponseTask<PlacementFormatUnion>(
             CreateAsyncCore(organizationId, request, options, cancellationToken)
-        );
-    }
-
-    /// <summary>
-    /// List placements belonging to the authenticated organization
-    /// </summary>
-    /// <example><code>
-    /// await client.Organizations.Placements.ListAsync("organizationId", new ListPlacementsRequest());
-    /// </code></example>
-    public WithRawResponseTask<PlacementListResponse> ListAsync(
-        string organizationId,
-        ListPlacementsRequest request,
-        RequestOptions? options = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        return new WithRawResponseTask<PlacementListResponse>(
-            ListAsyncCore(organizationId, request, options, cancellationToken)
         );
     }
 
@@ -646,6 +749,38 @@ public partial class PlacementsClient : IPlacementsClient
     {
         return new WithRawResponseTask<DeleteResourceResponse>(
             DeleteAsyncCore(organizationId, placementId, options, cancellationToken)
+        );
+    }
+
+    /// <summary>
+    /// Fire a one-off ad-hoc push or email notification batch for the organization without a persistent placement. Pin the audience with exactly one of `placementId` or `offerIds` (supplying both or neither is rejected). Rate limited to once per 24 hours per issuer: a request inside the window returns 429 with a `Retry-After` header indicating how many seconds to wait. On success the workflow is triggered and a 202 is returned with the recorded request id.
+    /// </summary>
+    /// <example><code>
+    /// await client.Organizations.Placements.CreateOnDemandAsync(
+    ///     "org-123",
+    ///     new CreateOnDemandPlacementRequestBody
+    ///     {
+    ///         Data = new CreateOnDemandPlacementData
+    ///         {
+    ///             Type = "placementOnDemand",
+    ///             Attributes = new CreateOnDemandPlacementAttributes
+    ///             {
+    ///                 Medium = OnDemandMedium.Push,
+    ///                 PlacementId = "01961e5a-b74c-7d42-8456-d3a1f2c90e71",
+    ///             },
+    ///         },
+    ///     }
+    /// );
+    /// </code></example>
+    public WithRawResponseTask<OnDemandPlacementResponse> CreateOnDemandAsync(
+        string organizationId,
+        CreateOnDemandPlacementRequestBody request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        return new WithRawResponseTask<OnDemandPlacementResponse>(
+            CreateOnDemandAsyncCore(organizationId, request, options, cancellationToken)
         );
     }
 }

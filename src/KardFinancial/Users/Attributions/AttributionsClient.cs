@@ -33,12 +33,13 @@ public partial class AttributionsClient : IAttributionsClient
                 {
                     Method = HttpMethod.Post,
                     Path = string.Format(
-                        "/v2/issuers/{0}/users/{1}/attributions",
+                        "v2/issuers/{0}/users/{1}/attributions",
                         ValueConvert.ToPathParameterString(organizationId),
                         ValueConvert.ToPathParameterString(userId)
                     ),
                     Body = request,
                     Headers = _headers,
+                    ContentType = "application/json",
                     Options = options,
                 },
                 cancellationToken
@@ -81,16 +82,20 @@ public partial class AttributionsClient : IAttributionsClient
             {
                 switch (response.StatusCode)
                 {
+                    case 400:
+                        throw new BadRequestError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
                     case 401:
                         throw new UnauthorizedError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
-                    case 500:
-                        throw new InternalServerError(
+                    case 429:
+                        throw new TooManyRequestsError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
-                    case 400:
-                        throw new InvalidRequest(
+                    case 500:
+                        throw new InternalServerError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                 }
@@ -133,7 +138,7 @@ public partial class AttributionsClient : IAttributionsClient
                 {
                     Method = HttpMethod.Post,
                     Path = string.Format(
-                        "/v2/issuers/{0}/users/{1}/offers/{2}/activate",
+                        "v2/issuers/{0}/users/{1}/offers/{2}/activate",
                         ValueConvert.ToPathParameterString(organizationId),
                         ValueConvert.ToPathParameterString(userId),
                         ValueConvert.ToPathParameterString(offerId)
@@ -182,16 +187,20 @@ public partial class AttributionsClient : IAttributionsClient
             {
                 switch (response.StatusCode)
                 {
+                    case 400:
+                        throw new BadRequestError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
                     case 401:
                         throw new UnauthorizedError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
-                    case 500:
-                        throw new InternalServerError(
+                    case 429:
+                        throw new TooManyRequestsError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
-                    case 400:
-                        throw new InvalidRequest(
+                    case 500:
+                        throw new InternalServerError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                 }
@@ -234,7 +243,7 @@ public partial class AttributionsClient : IAttributionsClient
                 {
                     Method = HttpMethod.Post,
                     Path = string.Format(
-                        "/v2/issuers/{0}/users/{1}/offers/{2}/boost",
+                        "v2/issuers/{0}/users/{1}/offers/{2}/boost",
                         ValueConvert.ToPathParameterString(organizationId),
                         ValueConvert.ToPathParameterString(userId),
                         ValueConvert.ToPathParameterString(offerId)
@@ -283,16 +292,20 @@ public partial class AttributionsClient : IAttributionsClient
             {
                 switch (response.StatusCode)
                 {
+                    case 400:
+                        throw new BadRequestError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
                     case 401:
                         throw new UnauthorizedError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
-                    case 500:
-                        throw new InternalServerError(
+                    case 429:
+                        throw new TooManyRequestsError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
-                    case 400:
-                        throw new InvalidRequest(
+                    case 500:
+                        throw new InternalServerError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                 }
@@ -332,7 +345,7 @@ public partial class AttributionsClient : IAttributionsClient
                 {
                     Method = HttpMethod.Post,
                     Path = string.Format(
-                        "/v2/issuers/{0}/users/{1}/placements/{2}/slot/{3}/activate",
+                        "v2/issuers/{0}/users/{1}/placements/{2}/slot/{3}/activate",
                         ValueConvert.ToPathParameterString(organizationId),
                         ValueConvert.ToPathParameterString(userId),
                         ValueConvert.ToPathParameterString(placementId),
@@ -383,16 +396,20 @@ public partial class AttributionsClient : IAttributionsClient
             {
                 switch (response.StatusCode)
                 {
+                    case 400:
+                        throw new BadRequestError(
+                            JsonUtils.Deserialize<ErrorResponse>(responseBody)
+                        );
                     case 401:
                         throw new UnauthorizedError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
-                    case 500:
-                        throw new InternalServerError(
+                    case 429:
+                        throw new TooManyRequestsError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
-                    case 400:
-                        throw new InvalidRequest(
+                    case 500:
+                        throw new InternalServerError(
                             JsonUtils.Deserialize<ErrorResponse>(responseBody)
                         );
                 }

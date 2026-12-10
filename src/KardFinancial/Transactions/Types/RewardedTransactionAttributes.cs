@@ -56,6 +56,12 @@ public record RewardedTransactionAttributes : IJsonOnDeserialized
     [JsonPropertyName("components")]
     public OfferComponents? Components { get; set; }
 
+    /// <summary>
+    /// Post experience survey URL, if available. This will be present for rewards associated with local offers.
+    /// </summary>
+    [JsonPropertyName("surveyUrl")]
+    public string? SurveyUrl { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 

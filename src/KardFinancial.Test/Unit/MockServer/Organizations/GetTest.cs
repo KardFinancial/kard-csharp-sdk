@@ -18,15 +18,12 @@ public class GetTest : BaseMockServerTest
               "attributes": {
                 "name": "name",
                 "enrolledRewards": [
-                  "CARDLINKED",
                   "CARDLINKED"
                 ],
                 "cardNetworks": [
-                  "VISA",
                   "VISA"
                 ],
                 "bins": [
-                  "bins",
                   "bins"
                 ],
                 "affiliateCommissionSplit": 1.1,

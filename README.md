@@ -1,6 +1,6 @@
 # Kard C# Library
 
-[![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=https%3A%2F%2Fgithub.com%2FKardFinancial%2Fkard-csharp-sdk)
+[![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=Kard%2FC%23)
 [![nuget shield](https://img.shields.io/nuget/v/KardFinancial)](https://nuget.org/packages/KardFinancial)
 
 The Kard C# library provides convenient access to the Kard APIs from C#.
@@ -34,7 +34,7 @@ dotnet add package KardFinancial
 
 ## Reference
 
-A full reference for this library is available [here](https://github.com/KardFinancial/kard-csharp-sdk/blob/HEAD/./reference.md).
+A full reference for this library is available [here](./reference.md).
 
 ## Usage
 
@@ -57,7 +57,6 @@ await client.Users.CreateAsync(
                         Id = "1234567890",
                         Attributes = new UserRequestAttributes
                         {
-                            ZipCode = "11238",
                             EnrolledRewards = new List<EnrolledRewardsType>()
                             {
                                 EnrolledRewardsType.Cardlinked,
@@ -65,9 +64,27 @@ await client.Users.CreateAsync(
                             Email = "user@example.com",
                             HashedEmail =
                                 "a94a8fe5ccb19ba61c4c0873d391e987982fbbd3e2d8a5b76e45a1d4c4e2e3a1",
-                            PhoneNumber = "+14155552671",
                             BirthYear = "1990",
                             HistoricalTransactionsSent = true,
+                            PhoneNumbers = new List<PhoneNumber>()
+                            {
+                                new PhoneNumber
+                                {
+                                    Number = "+14155552671",
+                                    Type = PhoneNumberType.Mobile,
+                                },
+                                new PhoneNumber
+                                {
+                                    Number = "+12125550188",
+                                    Type = PhoneNumberType.Home,
+                                },
+                            },
+                            PostalCodes = new List<PostalCode>()
+                            {
+                                new PostalCode { Code = "11238", Type = PostalCodeType.Physical },
+                                new PostalCode { Code = "10028", Type = PostalCodeType.Billing },
+                            },
+                            FederatedUserId = "9876543210",
                         },
                     }
                 )
@@ -220,25 +237,25 @@ This SDK uses forward-compatible enums that can handle unknown values gracefully
 using KardFinancial;
 
 // Using a built-in value
-var cardNetwork = CardNetwork.Visa;
+var fileType = FileType.EarnedRewardApprovedDailyReconciliationFile;
 
 // Using a custom value
-var customCardNetwork = CardNetwork.FromCustom("custom-value");
+var customFileType = FileType.FromCustom("custom-value");
 
 // Using in a switch statement
-switch (cardNetwork.Value)
+switch (fileType.Value)
 {
-    case CardNetwork.Values.Visa:
-        Console.WriteLine("Visa");
+    case FileType.Values.EarnedRewardApprovedDailyReconciliationFile:
+        Console.WriteLine("EarnedRewardApprovedDailyReconciliationFile");
         break;
     default:
-        Console.WriteLine($"Unknown value: {cardNetwork.Value}");
+        Console.WriteLine($"Unknown value: {fileType.Value}");
         break;
 }
 
 // Explicit casting
-string cardNetworkString = (string)CardNetwork.Visa;
-CardNetwork cardNetworkFromString = (CardNetwork)"VISA";
+string fileTypeString = (string)FileType.EarnedRewardApprovedDailyReconciliationFile;
+FileType fileTypeFromString = (FileType)"earnedRewardApprovedDailyReconciliationFile";
 ```
 
 ## Contributing

@@ -18,7 +18,7 @@ public record PhoneNumber : IJsonOnDeserialized
     public required string Number { get; set; }
 
     /// <summary>
-    /// Kind of phone number. Inferred when omitted.
+    /// Kind of phone number. Inferred when omitted, as described on `phoneNumbers`.
     /// </summary>
     [JsonPropertyName("type")]
     public PhoneNumberType? Type { get; set; }

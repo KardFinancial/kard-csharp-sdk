@@ -19,7 +19,7 @@ public record UserRequestAttributes : IJsonOnDeserialized
         new List<EnrolledRewardsType>();
 
     /// <summary>
-    /// Zipcode of user
+    /// Deprecated. Use `postalCodes` instead. Zipcode of user. Cannot be sent in the same request as `postalCodes`.
     /// </summary>
     [JsonPropertyName("zipCode")]
     public string? ZipCode { get; set; }
@@ -37,7 +37,7 @@ public record UserRequestAttributes : IJsonOnDeserialized
     public string? HashedEmail { get; set; }
 
     /// <summary>
-    /// Phone number of user in E.164 format
+    /// Deprecated. Use `phoneNumbers` instead. Phone number of user in E.164 format. Cannot be sent in the same request as `phoneNumbers`.
     /// </summary>
     [JsonPropertyName("phoneNumber")]
     public string? PhoneNumber { get; set; }
@@ -55,16 +55,26 @@ public record UserRequestAttributes : IJsonOnDeserialized
     public bool? HistoricalTransactionsSent { get; set; }
 
     /// <summary>
-    /// Phone numbers of user, up to 10. Sending the list replaces every number on file.
+    /// Phone numbers of the user, up to 10, each in E.164 format. Replaces the deprecated `phoneNumber`, which cannot be sent in the same request.
+    ///
+    /// `type` is optional. When it is omitted, the first untyped number becomes `MOBILE` if the list has no `MOBILE` number, and every other untyped number becomes `OTHER`. The same number may appear under different types, but not twice under the same type.
     /// </summary>
     [JsonPropertyName("phoneNumbers")]
     public IEnumerable<PhoneNumber>? PhoneNumbers { get; set; }
 
     /// <summary>
-    /// Postal codes of user, up to 10. Sending the list replaces every postal code on file.
+    /// Postal codes of the user, up to 10, each 5 digits. Replaces the deprecated `zipCode`, which cannot be sent in the same request. When a user has both, `postalCodes` takes precedence.
+    ///
+    /// `type` is optional. When it is omitted, the first untyped code becomes `PHYSICAL` if the list has no `PHYSICAL` code, and every other untyped code becomes `OTHER`. The same code may appear under different types, but not twice under the same type.
     /// </summary>
     [JsonPropertyName("postalCodes")]
     public IEnumerable<PostalCode>? PostalCodes { get; set; }
+
+    /// <summary>
+    /// The id the parent organization uses for this user, when it differs from `id` (for example, a federated parent's customer ID on a child program's user). Not unique: several users can share one value. Omit on update to leave it unchanged.
+    /// </summary>
+    [JsonPropertyName("federatedUserId")]
+    public string? FederatedUserId { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();

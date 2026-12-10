@@ -2,7 +2,6 @@ using global::System.Text.Json;
 using global::System.Text.Json.Serialization;
 using KardFinancial;
 using KardFinancial.Core;
-using OneOf;
 
 namespace KardFinancial.Users;
 
@@ -20,7 +19,7 @@ public record OffersResponseObject : IJsonOnDeserialized
     public required Links Links { get; set; }
 
     [JsonPropertyName("included")]
-    public IEnumerable<OneOf<CategoryIncluded>>? Included { get; set; }
+    public IEnumerable<CategoryIncluded>? Included { get; set; }
 
     [JsonPropertyName("meta")]
     public OffersMeta? Meta { get; set; }

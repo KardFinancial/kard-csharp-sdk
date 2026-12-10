@@ -9,7 +9,8 @@ public partial interface ITransactionsClient
     /// - `coreTransaction`: For transactions from core banking systems with limited card-level data.<br/>
     ///
     /// <b>Required scopes:</b> `transaction:write`<br/>
-    /// <b>Note:</b> `Maximum of 500 transactions can be created per request`.
+    /// <b>Note:</b> `Maximum of 500 transactions can be created per request`.<br/>
+    /// <b>Partial acceptance:</b> when ingestion is over capacity, the transactions that could not be queued come back as `429` items in a `207` response, and the rest of the batch is queued. Send only those again, with the same `id`, after the `Retry-After` header. If none of the batch could be queued, the whole response is a `429` that lists each transaction. See [Rate Limits](/2024-10-01/api/integration-guides/rate-limits#partially-accepted-batches).
     /// </summary>
     WithRawResponseTask<TransactionsResponse> CreateAsync(
         string organizationId,

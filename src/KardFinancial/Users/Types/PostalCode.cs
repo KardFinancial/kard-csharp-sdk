@@ -18,7 +18,7 @@ public record PostalCode : IJsonOnDeserialized
     public required string Code { get; set; }
 
     /// <summary>
-    /// Kind of postal code. Inferred when omitted.
+    /// Kind of postal code. Inferred when omitted, as described on `postalCodes`.
     /// </summary>
     [JsonPropertyName("type")]
     public PostalCodeType? Type { get; set; }

@@ -28,6 +28,15 @@ public record ProcessorMid
     }
 
     /// <summary>
+    /// Create an instance of ProcessorMid with <see cref="ProcessorMid.Mastercard"/>.
+    /// </summary>
+    public ProcessorMid(ProcessorMid.Mastercard value)
+    {
+        Processor = "MASTERCARD";
+        Value = value.Value;
+    }
+
+    /// <summary>
     /// Discriminant value
     /// </summary>
     [JsonPropertyName("processor")]
@@ -44,6 +53,11 @@ public record ProcessorMid
     public bool IsVisa => Processor == "VISA";
 
     /// <summary>
+    /// Returns true if <see cref="Processor"/> is "MASTERCARD"
+    /// </summary>
+    public bool IsMastercard => Processor == "MASTERCARD";
+
+    /// <summary>
     /// Returns the value as a <see cref="KardFinancial.VisaMid"/> if <see cref="Processor"/> is 'VISA', otherwise throws an exception.
     /// </summary>
     /// <exception cref="Exception">Thrown when <see cref="Processor"/> is not 'VISA'.</exception>
@@ -52,21 +66,42 @@ public record ProcessorMid
             ? (KardFinancial.VisaMid)Value!
             : throw new global::System.Exception("ProcessorMid.Processor is not 'VISA'");
 
-    public T Match<T>(Func<KardFinancial.VisaMid, T> onVisa, Func<string, object?, T> onUnknown_)
+    /// <summary>
+    /// Returns the value as a <see cref="KardFinancial.MastercardMid"/> if <see cref="Processor"/> is 'MASTERCARD', otherwise throws an exception.
+    /// </summary>
+    /// <exception cref="Exception">Thrown when <see cref="Processor"/> is not 'MASTERCARD'.</exception>
+    public KardFinancial.MastercardMid AsMastercard() =>
+        IsMastercard
+            ? (KardFinancial.MastercardMid)Value!
+            : throw new global::System.Exception("ProcessorMid.Processor is not 'MASTERCARD'");
+
+    public T Match<T>(
+        Func<KardFinancial.VisaMid, T> onVisa,
+        Func<KardFinancial.MastercardMid, T> onMastercard,
+        Func<string, object?, T> onUnknown_
+    )
     {
         return Processor switch
         {
             "VISA" => onVisa(AsVisa()),
+            "MASTERCARD" => onMastercard(AsMastercard()),
             _ => onUnknown_(Processor, Value),
         };
     }
 
-    public void Visit(Action<KardFinancial.VisaMid> onVisa, Action<string, object?> onUnknown_)
+    public void Visit(
+        Action<KardFinancial.VisaMid> onVisa,
+        Action<KardFinancial.MastercardMid> onMastercard,
+        Action<string, object?> onUnknown_
+    )
     {
         switch (Processor)
         {
             case "VISA":
                 onVisa(AsVisa());
+                break;
+            case "MASTERCARD":
+                onMastercard(AsMastercard());
                 break;
             default:
                 onUnknown_(Processor, Value);
@@ -88,9 +123,25 @@ public record ProcessorMid
         return false;
     }
 
+    /// <summary>
+    /// Attempts to cast the value to a <see cref="KardFinancial.MastercardMid"/> and returns true if successful.
+    /// </summary>
+    public bool TryAsMastercard(out KardFinancial.MastercardMid? value)
+    {
+        if (Processor == "MASTERCARD")
+        {
+            value = (KardFinancial.MastercardMid)Value!;
+            return true;
+        }
+        value = null;
+        return false;
+    }
+
     public override string ToString() => JsonUtils.Serialize(this);
 
     public static implicit operator ProcessorMid(ProcessorMid.Visa value) => new(value);
+
+    public static implicit operator ProcessorMid(ProcessorMid.Mastercard value) => new(value);
 
     [Serializable]
     internal sealed class JsonConverter : JsonConverter<ProcessorMid>
@@ -135,6 +186,9 @@ public record ProcessorMid
             {
                 "VISA" => jsonWithoutDiscriminator.Deserialize<KardFinancial.VisaMid?>(options)
                     ?? throw new JsonException("Failed to deserialize KardFinancial.VisaMid"),
+                "MASTERCARD" => jsonWithoutDiscriminator.Deserialize<KardFinancial.MastercardMid?>(
+                    options
+                ) ?? throw new JsonException("Failed to deserialize KardFinancial.MastercardMid"),
                 _ => json.Deserialize<object?>(options),
             };
             return new ProcessorMid(discriminator, value);
@@ -150,6 +204,7 @@ public record ProcessorMid
                 value.Processor switch
                 {
                     "VISA" => JsonSerializer.SerializeToNode(value.Value, options),
+                    "MASTERCARD" => JsonSerializer.SerializeToNode(value.Value, options),
                     _ => JsonSerializer.SerializeToNode(value.Value, options),
                 } ?? new JsonObject();
             json["processor"] = value.Processor;
@@ -195,5 +250,25 @@ public record ProcessorMid
 
         public static implicit operator ProcessorMid.Visa(KardFinancial.VisaMid value) =>
             new(value);
+    }
+
+    /// <summary>
+    /// Discriminated union type for MASTERCARD
+    /// </summary>
+    [Serializable]
+    public struct Mastercard
+    {
+        public Mastercard(KardFinancial.MastercardMid value)
+        {
+            Value = value;
+        }
+
+        internal KardFinancial.MastercardMid Value { get; set; }
+
+        public override string ToString() => Value.ToString() ?? "null";
+
+        public static implicit operator ProcessorMid.Mastercard(
+            KardFinancial.MastercardMid value
+        ) => new(value);
     }
 }

@@ -19,7 +19,7 @@ public record StandardOfferCore : IJsonOnDeserialized
     public required string Id { get; set; }
 
     [JsonPropertyName("attributes")]
-    public required StandardOfferFields Attributes { get; set; }
+    public required OfferCommonFields Attributes { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();

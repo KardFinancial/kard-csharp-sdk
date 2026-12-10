@@ -15,6 +15,13 @@ public record CategoryRelationshipObject : IJsonOnDeserialized
     [JsonPropertyName("category")]
     public required CategoryRelationship Category { get; set; }
 
+    /// <summary>
+    /// Locations linked to a local (`source: LOCAL`) offer. Returned only by Get Offer By User
+    /// when `include=locations` is requested and the offer has locations; omitted otherwise.
+    /// </summary>
+    [JsonPropertyName("locations")]
+    public RelationshipMultiple? Locations { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 

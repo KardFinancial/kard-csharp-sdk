@@ -21,32 +21,28 @@ public class GetTest : BaseMockServerTest
                 "sort": "NEWLY_LIVE",
                 "filters": {
                   "categories": [
-                    "categories",
                     "categories"
                   ],
                   "categoryExclusions": [
-                    "categoryExclusions",
                     "categoryExclusions"
                   ],
+                  "merchants": [
+                    "merchants"
+                  ],
                   "merchantExclusions": [
-                    "merchantExclusions",
                     "merchantExclusions"
                   ],
                   "offerFeatures": [
-                    "INTERACTIVE",
                     "INTERACTIVE"
                   ]
                 },
                 "categories": [
-                  "Arts & Entertainment",
                   "Arts & Entertainment"
                 ],
                 "categoryExclusions": [
-                  "Arts & Entertainment",
                   "Arts & Entertainment"
                 ],
                 "merchantExclusions": [
-                  "merchantExclusions",
                   "merchantExclusions"
                 ]
               }

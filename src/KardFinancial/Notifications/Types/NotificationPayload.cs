@@ -14,9 +14,6 @@ public record NotificationPayload : IJsonOnDeserialized
     [JsonPropertyName("data")]
     public required NotificationDataUnion Data { get; set; }
 
-    [JsonPropertyName("meta")]
-    public NotificationMetadata? Meta { get; set; }
-
     [JsonPropertyName("errors")]
     public IEnumerable<ErrorObject>? Errors { get; set; }
 

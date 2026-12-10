@@ -16,9 +16,17 @@ public readonly record struct FileType : IStringEnum
         Values.EarnedRewardSettledDailyReconciliationFile
     );
 
+    public static readonly FileType PayoutReconciliationFile = new(Values.PayoutReconciliationFile);
+
     public static readonly FileType MonthlyReconciliationFile = new(
         Values.MonthlyReconciliationFile
     );
+
+    public static readonly FileType CardlinkedReconciliationFile = new(
+        Values.CardlinkedReconciliationFile
+    );
+
+    public static readonly FileType AttributionEventsFile = new(Values.AttributionEventsFile);
 
     public FileType(string value)
     {
@@ -120,6 +128,12 @@ public readonly record struct FileType : IStringEnum
         public const string EarnedRewardSettledDailyReconciliationFile =
             "earnedRewardSettledDailyReconciliationFile";
 
+        public const string PayoutReconciliationFile = "payoutReconciliationFile";
+
         public const string MonthlyReconciliationFile = "monthlyReconciliationFile";
+
+        public const string CardlinkedReconciliationFile = "cardlinkedReconciliationFile";
+
+        public const string AttributionEventsFile = "attributionEventsFile";
     }
 }

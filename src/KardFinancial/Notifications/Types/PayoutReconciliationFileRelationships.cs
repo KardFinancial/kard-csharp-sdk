@@ -11,6 +11,10 @@ public record PayoutReconciliationFileRelationships : IJsonOnDeserialized
     private readonly IDictionary<string, JsonElement> _extensionData =
         new Dictionary<string, JsonElement>();
 
+    /// <summary>
+    /// The Files API record for this file. Its `id` is the `id` Get Files returns, so the notification
+    /// can be matched to the record and the download URL re-presigned after it expires.
+    /// </summary>
     [JsonPropertyName("file")]
     public required RelationshipSingle File { get; set; }
 

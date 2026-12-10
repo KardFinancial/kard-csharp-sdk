@@ -19,7 +19,6 @@ public class GetTest : BaseMockServerTest
                 "name": "name",
                 "externalId": "externalId",
                 "bins": [
-                  "bins",
                   "bins"
                 ]
               }

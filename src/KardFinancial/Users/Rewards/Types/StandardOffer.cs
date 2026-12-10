@@ -2,7 +2,6 @@ using global::System.Text.Json;
 using global::System.Text.Json.Serialization;
 using KardFinancial;
 using KardFinancial.Core;
-using OneOf;
 
 namespace KardFinancial.Users;
 
@@ -14,7 +13,13 @@ public record StandardOffer : IJsonOnDeserialized
         new Dictionary<string, JsonElement>();
 
     [JsonPropertyName("relationships")]
-    public OneOf<CategoryRelationshipObject>? Relationships { get; set; }
+    public CategoryRelationshipObject? Relationships { get; set; }
+
+    /// <summary>
+    /// Links for the offer. Returned only when the request sets `includeWebViewLinks=true` on Get Offers By User, Get Placement Content, or Get Locations By User.
+    /// </summary>
+    [JsonPropertyName("links")]
+    public OfferLinks? Links { get; set; }
 
     /// <summary>
     /// Offer ID in Kard's system
@@ -23,7 +28,7 @@ public record StandardOffer : IJsonOnDeserialized
     public required string Id { get; set; }
 
     [JsonPropertyName("attributes")]
-    public required StandardOfferFields Attributes { get; set; }
+    public required OfferCommonFields Attributes { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();

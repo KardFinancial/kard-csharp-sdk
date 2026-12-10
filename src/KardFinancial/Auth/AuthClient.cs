@@ -19,7 +19,7 @@ public partial class AuthClient : IAuthClient
     )
     {
         var _headers = await new KardFinancial.Core.HeadersBuilder.Builder()
-            .Add("X-Kard-Target-Issuer", request.XKardTargetIssuer)
+            .Add("X-Kard-Target-Issuer", request.KardTargetIssuer)
             .Add(_client.Options.Headers)
             .Add(_client.Options.AdditionalHeaders)
             .Add(options?.AdditionalHeaders)
@@ -30,9 +30,10 @@ public partial class AuthClient : IAuthClient
                 new JsonRequest
                 {
                     Method = HttpMethod.Post,
-                    Path = "/v2/auth/token",
+                    Path = "v2/auth/token",
                     Body = request,
                     Headers = _headers,
+                    ContentType = "application/json",
                     Options = options,
                 },
                 cancellationToken

@@ -144,6 +144,12 @@ public record TransactionsAttributes : IJsonOnDeserialized
     public required DirectionType Direction { get; set; }
 
     /// <summary>
+    /// The classification of the card transaction. If omitted, the transaction is treated as `PURCHASE`. Transactions with any other classification are not matched to offers and do not earn rewards.
+    /// </summary>
+    [JsonPropertyName("classification")]
+    public TransactionClassification? Classification { get; set; }
+
+    /// <summary>
     /// The type of payment involved in the transaction.
     /// </summary>
     [JsonPropertyName("paymentType")]

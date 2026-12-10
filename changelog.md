@@ -1,3 +1,7 @@
+## 31.0.2 - 2026-12-10
+* SDK regeneration
+* Unable to analyze changes with AI, incrementing PATCH version.
+
 ## 31.0.1 - 2026-10-16
 * chore: clarify DayOfMonth behavior for months with fewer days
 * Update the XML documentation comment on `Cadence.DayOfMonth` to note

@@ -73,9 +73,7 @@ public partial class PingClient : IPingClient
                 switch (response.StatusCode)
                 {
                     case 403:
-                        throw new NetworkBlockedError(
-                            JsonUtils.Deserialize<NetworkBlockedErrorBody>(responseBody)
-                        );
+                        throw new ForbiddenError(JsonUtils.Deserialize<object>(responseBody));
                 }
             }
             catch (JsonException)

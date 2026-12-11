@@ -3,5 +3,5 @@ namespace KardFinancial;
 [Serializable]
 internal class Version
 {
-    public const string Current = "31.0.2";
+    public const string Current = "31.0.3";
 }

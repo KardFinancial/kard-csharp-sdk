@@ -1,3 +1,13 @@
+## 31.0.3 - 2026-12-11
+* chore: update CSharpier formatting cache
+* Refresh the CSharpier formatting cache file to reflect the current state
+* of all generated SDK source files. No public API surface, logic, or
+* behavior was changed.
+* Key changes:
+* Updated `.formattingCache` hash entries for all SDK and test source files
+* No modifications to any `.cs`, `.csproj`, or other source files
+* 🌿 Generated with Fern
+
 ## 31.0.2 - 2026-12-10
 * SDK regeneration
 * Unable to analyze changes with AI, incrementing PATCH version.

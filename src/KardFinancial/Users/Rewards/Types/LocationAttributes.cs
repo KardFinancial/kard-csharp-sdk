@@ -51,6 +51,12 @@ public record LocationAttributes : IJsonOnDeserialized
     [JsonPropertyName("priceLevel")]
     public string? PriceLevel { get; set; }
 
+    /// <summary>
+    /// Distance in miles from the point given by `filter[latitude]`/`filter[longitude]` to this location. Returned by Get Locations By User only when both are provided; omitted otherwise.
+    /// </summary>
+    [JsonPropertyName("distance")]
+    public double? Distance { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 

@@ -1,3 +1,7 @@
+## 31.1.0 - 2026-12-15
+### Added
+* **`LocationAttributes.Distance`** — new optional `double?` property that returns the distance in miles from the provided latitude/longitude filter point to the location, populated only when both `filter[latitude]` and `filter[longitude]` are supplied to Get Locations By User.
+
 ## 31.0.4 - 2026-12-14
 * chore: update CSharpier formatting cache
 * Refresh the CSharpier formatting cache file to reflect the current state

@@ -12,7 +12,7 @@ public record FileMetadataAttribute : IJsonOnDeserialized
         new Dictionary<string, JsonElement>();
 
     /// <summary>
-    /// The name of the file. Under `filter[fileType]=payoutReconciliationFile` it is the file name with extension and no path. Under `monthlyReconciliationFile`, the daily file types or no filter it is the full storage key, kept until the deprecated name is removed.
+    /// The name of the file. Under `filter[fileType]=payoutReconciliationFile` or `filter[fileType]=payableStatementFile` it is the file name with extension and no path. Under `monthlyReconciliationFile`, the daily file types or no filter it is the full storage key, kept until the deprecated name is removed.
     /// </summary>
     [JsonPropertyName("fileName")]
     public required string FileName { get; set; }
@@ -36,7 +36,7 @@ public record FileMetadataAttribute : IJsonOnDeserialized
     public required string DownloadUrl { get; set; }
 
     /// <summary>
-    /// Start of the reporting period the file covers, inclusive (RFC 3339, UTC), as informed when the file was uploaded. Absent on historical records, on uploads made without a period, and on file types other than the payout reconciliation file.
+    /// Start of the reporting period the file covers, inclusive (RFC 3339, UTC), as informed when the file was uploaded. Absent on historical records, on uploads made without a period, and on file types other than the payout reconciliation file and the payable statement file.
     /// </summary>
     [JsonPropertyName("periodStart")]
     public string? PeriodStart { get; set; }

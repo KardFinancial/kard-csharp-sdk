@@ -1,3 +1,7 @@
+## 32.1.0 - 2026-12-16
+### Added
+* **`FileType.PayableStatementFile`** — new file type value (`"payableStatementFile"`) for filtering and identifying payable statement files via the Files API.
+
 ## 32.0.0 - 2026-12-16
 ### Breaking Changes
 * **`UserTransferUpdateAttributes.FromOrganizationId`** has been renamed to **`OriginatingIssuerId`** (JSON key changed from `fromOrganizationId` to `originatingIssuerId`). Update all references from `FromOrganizationId` to `OriginatingIssuerId`.

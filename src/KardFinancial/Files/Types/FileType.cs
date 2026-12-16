@@ -28,6 +28,8 @@ public readonly record struct FileType : IStringEnum
 
     public static readonly FileType AttributionEventsFile = new(Values.AttributionEventsFile);
 
+    public static readonly FileType PayableStatementFile = new(Values.PayableStatementFile);
+
     public FileType(string value)
     {
         Value = value;
@@ -135,5 +137,7 @@ public readonly record struct FileType : IStringEnum
         public const string CardlinkedReconciliationFile = "cardlinkedReconciliationFile";
 
         public const string AttributionEventsFile = "attributionEventsFile";
+
+        public const string PayableStatementFile = "payableStatementFile";
     }
 }

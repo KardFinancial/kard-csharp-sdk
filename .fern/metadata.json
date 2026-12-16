@@ -1,5 +1,5 @@
 {
-  "cliVersion": "5.250.0",
+  "cliVersion": "5.252.1",
   "generatorName": "fernapi/fern-csharp-sdk",
   "generatorVersion": "2.65.0",
   "generatorConfig": {
@@ -11,10 +11,10 @@
     "base-exception-class-name": "KardException",
     "generate-mock-server-tests": true
   },
-  "originGitCommit": "362668747dfbc53a2627d33077c55b587a2b95de",
+  "originGitCommit": "9fe25bce203e73b863c5587f38f85385d5b3aaf2",
   "originGitCommitIsDirty": true,
   "invokedBy": "ci",
   "requestedVersion": "AUTO",
   "ciProvider": "unknown",
-  "sdkVersion": "31.1.0"
+  "sdkVersion": "32.0.0"
 }

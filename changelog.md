@@ -1,3 +1,8 @@
+## 32.0.0 - 2026-12-16
+### Breaking Changes
+* **`UserTransferUpdateAttributes.FromOrganizationId`** has been renamed to **`OriginatingIssuerId`** (JSON key changed from `fromOrganizationId` to `originatingIssuerId`). Update all references from `FromOrganizationId` to `OriginatingIssuerId`.
+* **`UserTransferUpdateAttributes.ToOrganizationId`** has been renamed to **`DestinationIssuerId`** (JSON key changed from `toOrganizationId` to `destinationIssuerId`). Update all references from `ToOrganizationId` to `DestinationIssuerId`.
+
 ## 31.1.0 - 2026-12-15
 ### Added
 * **`LocationAttributes.Distance`** — new optional `double?` property that returns the distance in miles from the provided latitude/longitude filter point to the location, populated only when both `filter[latitude]` and `filter[longitude]` are supplied to Get Locations By User.

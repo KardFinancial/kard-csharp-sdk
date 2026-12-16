@@ -20,14 +20,14 @@ public record UserTransferUpdateAttributes : IJsonOnDeserialized
     /// <summary>
     /// Child organization the user moved from
     /// </summary>
-    [JsonPropertyName("fromOrganizationId")]
-    public required string FromOrganizationId { get; set; }
+    [JsonPropertyName("originatingIssuerId")]
+    public required string OriginatingIssuerId { get; set; }
 
     /// <summary>
     /// Child organization the user moved to
     /// </summary>
-    [JsonPropertyName("toOrganizationId")]
-    public required string ToOrganizationId { get; set; }
+    [JsonPropertyName("destinationIssuerId")]
+    public required string DestinationIssuerId { get; set; }
 
     /// <summary>
     /// When the transfer reached `COMPLETED` or `FAILED`

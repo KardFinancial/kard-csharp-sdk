@@ -22,7 +22,7 @@ public partial class RewardsClient : IRewardsClient
         CancellationToken cancellationToken = default
     )
     {
-        var _queryString = new KardFinancial.Core.QueryStringBuilder.Builder(capacity: 12)
+        var _queryString = new KardFinancial.Core.QueryStringBuilder.Builder(capacity: 13)
             .Add("page[size]", request.PageSize)
             .Add("page[after]", request.PageAfter)
             .Add("page[before]", request.PageBefore)
@@ -31,6 +31,7 @@ public partial class RewardsClient : IRewardsClient
             .Add("filter[category]", request.FilterCategory)
             .Add("filter[isTargeted]", request.FilterIsTargeted)
             .Add("filter[hasInteracted]", request.FilterHasInteracted)
+            .Add("filter[canRedeem]", request.FilterCanRedeem)
             .Add("sort", request.Sort)
             .Add("include", request.Include)
             .Add("supportedComponents", request.SupportedComponents)

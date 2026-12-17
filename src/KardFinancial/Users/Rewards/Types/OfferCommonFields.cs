@@ -49,6 +49,36 @@ public record OfferCommonFields : IJsonOnDeserialized
     public required DateTime StartDate { get; set; }
 
     /// <summary>
+    /// Date the offer starts for this user (UTC). Equals `startDate` unless the offer requires an `ACTIVATE` or `IMPRESSION` attribution event (see `attribution`). For such an offer it is `null` until the user has that event, then the later of `startDate` and `activatedDate`. Omitted when the user's attribution events could not be loaded for an offer that requires one.
+    /// </summary>
+    [JsonPropertyName("effectiveStartDate")]
+    public DateTime? EffectiveStartDate { get; set; }
+
+    /// <summary>
+    /// Date of the user's earliest still-valid attribution event matching `attribution.activationType` (UTC). Omitted when the user has no such event, the offer has no `activationType`, or the events could not be loaded. `VIEW` events never count.
+    /// </summary>
+    [JsonPropertyName("activatedDate")]
+    public DateTime? ActivatedDate { get; set; }
+
+    /// <summary>
+    /// Date of the user's earliest still-valid `BOOST` attribution event (UTC), for offers boosted by a `BOOST` event. Omitted when the user has no such event or the events could not be loaded.
+    /// </summary>
+    [JsonPropertyName("boostedDate")]
+    public DateTime? BoostedDate { get; set; }
+
+    /// <summary>
+    /// Date the user's activation expires (UTC): the latest still-valid activation event plus `attribution.invalidationInterval`. Omitted when the offer is not activated, has no invalidation interval, or the events could not be loaded.
+    /// </summary>
+    [JsonPropertyName("deactivationDate")]
+    public DateTime? DeactivationDate { get; set; }
+
+    /// <summary>
+    /// How the offer uses attribution events. Omitted when the offer has no attribution configuration.
+    /// </summary>
+    [JsonPropertyName("attribution")]
+    public OfferAttribution? Attribution { get; set; }
+
+    /// <summary>
     /// Expiration date of offer if applicable (UTC)
     /// </summary>
     [JsonPropertyName("expirationDate")]

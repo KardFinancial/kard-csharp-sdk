@@ -1,3 +1,10 @@
+## 32.2.0 - 2026-12-17
+### Added
+* **`OfferAttribution`** — new record type in `Users/Rewards` describing how an offer uses attribution events, with `IsRequired`, `ActivationType`, and `InvalidationInterval` properties.
+* **`OfferActivationType`** — new string enum with values `Activate`, `Impression`, and `Custom` representing the event that activates an offer.
+* **`GetOffersByUserRequest.FilterCanRedeem`** — new optional query filter returning redeemable offers including those not requiring attribution; supersedes `FilterHasInteracted`, which remains supported.
+* **`OfferCommonFields`** — extended with new optional per-user attribution and date fields: `EffectiveStartDate`, `ActivatedDate`, `BoostedDate`, `DeactivationDate`, and `Attribution`.
+
 ## 32.1.1 - 2026-12-17
 * SDK regeneration
 * Unable to analyze changes with AI, incrementing PATCH version.

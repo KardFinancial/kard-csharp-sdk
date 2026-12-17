@@ -634,7 +634,7 @@ await client.Transactions.GetEarnedRewardsAsync(
     {
         PageSize = 10,
         FilterStatus = RewardedTransactionStatus.Approved,
-        Include = "merchant,offer",
+        Include = "merchant,offer.category",
     }
 );
 ```

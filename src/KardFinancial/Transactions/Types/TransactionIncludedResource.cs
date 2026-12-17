@@ -37,6 +37,15 @@ public record TransactionIncludedResource
     }
 
     /// <summary>
+    /// Create an instance of TransactionIncludedResource with <see cref="TransactionIncludedResource.Category"/>.
+    /// </summary>
+    public TransactionIncludedResource(TransactionIncludedResource.Category value)
+    {
+        Type = "category";
+        Value = value.Value;
+    }
+
+    /// <summary>
     /// Discriminant value
     /// </summary>
     [JsonPropertyName("type")]
@@ -58,6 +67,11 @@ public record TransactionIncludedResource
     public bool IsOffer => Type == "offer";
 
     /// <summary>
+    /// Returns true if <see cref="Type"/> is "category"
+    /// </summary>
+    public bool IsCategory => Type == "category";
+
+    /// <summary>
     /// Returns the value as a <see cref="KardFinancial.TransactionMerchantResource"/> if <see cref="Type"/> is 'merchant', otherwise throws an exception.
     /// </summary>
     /// <exception cref="Exception">Thrown when <see cref="Type"/> is not 'merchant'.</exception>
@@ -77,9 +91,21 @@ public record TransactionIncludedResource
             ? (KardFinancial.TransactionOfferResource)Value!
             : throw new global::System.Exception("TransactionIncludedResource.Type is not 'offer'");
 
+    /// <summary>
+    /// Returns the value as a <see cref="KardFinancial.TransactionCategoryResource"/> if <see cref="Type"/> is 'category', otherwise throws an exception.
+    /// </summary>
+    /// <exception cref="Exception">Thrown when <see cref="Type"/> is not 'category'.</exception>
+    public KardFinancial.TransactionCategoryResource AsCategory() =>
+        IsCategory
+            ? (KardFinancial.TransactionCategoryResource)Value!
+            : throw new global::System.Exception(
+                "TransactionIncludedResource.Type is not 'category'"
+            );
+
     public T Match<T>(
         Func<KardFinancial.TransactionMerchantResource, T> onMerchant,
         Func<KardFinancial.TransactionOfferResource, T> onOffer,
+        Func<KardFinancial.TransactionCategoryResource, T> onCategory,
         Func<string, object?, T> onUnknown_
     )
     {
@@ -87,6 +113,7 @@ public record TransactionIncludedResource
         {
             "merchant" => onMerchant(AsMerchant()),
             "offer" => onOffer(AsOffer()),
+            "category" => onCategory(AsCategory()),
             _ => onUnknown_(Type, Value),
         };
     }
@@ -94,6 +121,7 @@ public record TransactionIncludedResource
     public void Visit(
         Action<KardFinancial.TransactionMerchantResource> onMerchant,
         Action<KardFinancial.TransactionOfferResource> onOffer,
+        Action<KardFinancial.TransactionCategoryResource> onCategory,
         Action<string, object?> onUnknown_
     )
     {
@@ -104,6 +132,9 @@ public record TransactionIncludedResource
                 break;
             case "offer":
                 onOffer(AsOffer());
+                break;
+            case "category":
+                onCategory(AsCategory());
                 break;
             default:
                 onUnknown_(Type, Value);
@@ -139,6 +170,20 @@ public record TransactionIncludedResource
         return false;
     }
 
+    /// <summary>
+    /// Attempts to cast the value to a <see cref="KardFinancial.TransactionCategoryResource"/> and returns true if successful.
+    /// </summary>
+    public bool TryAsCategory(out KardFinancial.TransactionCategoryResource? value)
+    {
+        if (Type == "category")
+        {
+            value = (KardFinancial.TransactionCategoryResource)Value!;
+            return true;
+        }
+        value = null;
+        return false;
+    }
+
     public override string ToString() => JsonUtils.Serialize(this);
 
     public static implicit operator TransactionIncludedResource(
@@ -147,6 +192,10 @@ public record TransactionIncludedResource
 
     public static implicit operator TransactionIncludedResource(
         TransactionIncludedResource.Offer value
+    ) => new(value);
+
+    public static implicit operator TransactionIncludedResource(
+        TransactionIncludedResource.Category value
     ) => new(value);
 
     [Serializable]
@@ -204,6 +253,13 @@ public record TransactionIncludedResource
                         ?? throw new JsonException(
                             "Failed to deserialize KardFinancial.TransactionOfferResource"
                         ),
+                "category" =>
+                    jsonWithoutDiscriminator.Deserialize<KardFinancial.TransactionCategoryResource?>(
+                        options
+                    )
+                        ?? throw new JsonException(
+                            "Failed to deserialize KardFinancial.TransactionCategoryResource"
+                        ),
                 _ => json.Deserialize<object?>(options),
             };
             return new TransactionIncludedResource(discriminator, value);
@@ -220,6 +276,7 @@ public record TransactionIncludedResource
                 {
                     "merchant" => JsonSerializer.SerializeToNode(value.Value, options),
                     "offer" => JsonSerializer.SerializeToNode(value.Value, options),
+                    "category" => JsonSerializer.SerializeToNode(value.Value, options),
                     _ => JsonSerializer.SerializeToNode(value.Value, options),
                 } ?? new JsonObject();
             json["type"] = value.Type;
@@ -285,6 +342,26 @@ public record TransactionIncludedResource
 
         public static implicit operator TransactionIncludedResource.Offer(
             KardFinancial.TransactionOfferResource value
+        ) => new(value);
+    }
+
+    /// <summary>
+    /// Discriminated union type for category
+    /// </summary>
+    [Serializable]
+    public struct Category
+    {
+        public Category(KardFinancial.TransactionCategoryResource value)
+        {
+            Value = value;
+        }
+
+        internal KardFinancial.TransactionCategoryResource Value { get; set; }
+
+        public override string ToString() => Value.ToString() ?? "null";
+
+        public static implicit operator TransactionIncludedResource.Category(
+            KardFinancial.TransactionCategoryResource value
         ) => new(value);
     }
 }

@@ -760,7 +760,7 @@ public partial class TransactionsClient : ITransactionsClient
     ///     {
     ///         PageSize = 10,
     ///         FilterStatus = RewardedTransactionStatus.Approved,
-    ///         Include = "merchant,offer",
+    ///         Include = "merchant,offer.category",
     ///     }
     /// );
     /// </code></example>

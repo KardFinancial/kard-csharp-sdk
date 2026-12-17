@@ -1,3 +1,14 @@
+## 33.0.0 - 2026-12-17
+### Breaking Changes
+* **`TransactionIncludedResource.Match<T>`** — now requires a new `onCategory` argument of type `Func<TransactionCategoryResource, T>`; add a handler for the `category` case to migrate.
+* **`TransactionIncludedResource.Visit`** — now requires a new `onCategory` argument of type `Action<TransactionCategoryResource>`; add a handler for the `category` case to migrate.
+### Added
+* **`TransactionCategoryResource`** and **`TransactionCategoryAttributes`** — new record types representing a transaction category included resource and its attributes (including a required `Name` property).
+* **`TransactionOfferRelationships`** — new record type exposing a `Category` relationship on included offer resources, returned when `offer.category` is used as an include path.
+* **`TransactionOfferResource.Relationships`** — new optional property linking an offer to its category when `offer.category` is included in the request.
+* **`TransactionIncludedResource`** — extended with `IsCategory`, `AsCategory`, `TryAsCategory`, and an implicit conversion from `TransactionCategoryResource` to support the new `category` discriminant variant.
+* **`TransactionOfferAttributes`** — new optional properties for offer metadata (`Name`, `Terms`, `MaxRedemptions`, `StartDate`, `ExpirationDate`, `IsTargeted`) and amount constraints (`MinTransactionAmount`, `MaxTransactionAmount`, `MinRewardAmount`, `MaxRewardAmount`).
+
 ## 32.2.0 - 2026-12-17
 ### Added
 * **`OfferAttribution`** — new record type in `Users/Rewards` describing how an offer uses attribution events, with `IsRequired`, `ActivationType`, and `InvalidationInterval` properties.

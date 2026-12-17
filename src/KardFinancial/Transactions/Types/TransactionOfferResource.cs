@@ -23,6 +23,12 @@ public record TransactionOfferResource : IJsonOnDeserialized
     [JsonPropertyName("attributes")]
     public required TransactionOfferAttributes Attributes { get; set; }
 
+    /// <summary>
+    /// The offer's category. Only present when `offer.category` is included and the offer has one.
+    /// </summary>
+    [JsonPropertyName("relationships")]
+    public TransactionOfferRelationships? Relationships { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 

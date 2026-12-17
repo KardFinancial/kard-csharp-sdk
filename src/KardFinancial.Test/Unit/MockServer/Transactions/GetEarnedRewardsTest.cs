@@ -40,7 +40,7 @@ public class GetEarnedRewardsTest : BaseMockServerTest
                     "offer": {
                       "data": {
                         "type": "offer",
-                        "id": "OFF-F21-INSTORE-2024Q4-001"
+                        "id": "5e27318c9b346f00087fbb5b"
                       }
                     }
                   }
@@ -100,12 +100,12 @@ public class GetEarnedRewardsTest : BaseMockServerTest
                     "assets": [
                       {
                         "type": "IMG_VIEW",
-                        "url": "https://attribution.getkard.com/public/logos/forever21.jpg?subtype=IMG_VIEW&offerId=OFF-F21-INSTORE-2024Q4-001&token=signed-token",
+                        "url": "https://attribution.getkard.com/public/logos/forever21.jpg?subtype=IMG_VIEW&offerId=5e27318c9b346f00087fbb5b&token=signed-token",
                         "alt": "Forever 21 Logo Image"
                       },
                       {
                         "type": "BANNER_VIEW",
-                        "url": "https://attribution.getkard.com/public/banners/forever21.jpg?subtype=BANNER_VIEW&offerId=OFF-F21-INSTORE-2024Q4-001&token=signed-token",
+                        "url": "https://attribution.getkard.com/public/banners/forever21.jpg?subtype=BANNER_VIEW&offerId=5e27318c9b346f00087fbb5b&token=signed-token",
                         "alt": "Forever 21 Banner Image"
                       }
                     ]
@@ -127,11 +127,30 @@ public class GetEarnedRewardsTest : BaseMockServerTest
                 },
                 {
                   "type": "offer",
-                  "id": "OFF-F21-INSTORE-2024Q4-001",
+                  "id": "5e27318c9b346f00087fbb5b",
                   "attributes": {
                     "purchaseChannel": [
                       "INSTORE"
-                    ]
+                    ],
+                    "name": "Forever 21 In-Store",
+                    "terms": "Earn cash back on in-store purchases.",
+                    "startDate": "2024-10-01T00:00:00.000Z",
+                    "expirationDate": "2024-12-31T23:59:59.000Z",
+                    "isTargeted": false,
+                    "minTransactionAmount": {
+                      "type": "CENTS",
+                      "value": 1000
+                    }
+                  },
+                  "relationships": {
+                    "category": {
+                      "data": [
+                        {
+                          "type": "category",
+                          "id": "5e27318c9b346f00087fbb5d"
+                        }
+                      ]
+                    }
                   }
                 },
                 {
@@ -141,6 +160,13 @@ public class GetEarnedRewardsTest : BaseMockServerTest
                     "purchaseChannel": [
                       "ONLINE"
                     ]
+                  }
+                },
+                {
+                  "type": "category",
+                  "id": "5e27318c9b346f00087fbb5d",
+                  "attributes": {
+                    "name": "Clothing, Shoes & Accessories"
                   }
                 }
               ]
@@ -154,7 +180,7 @@ public class GetEarnedRewardsTest : BaseMockServerTest
                     .WithPath("/v2/issuers/org-123/users/user-456/earned-rewards")
                     .WithParam("page%5Bsize%5D", "10")
                     .WithParam("filter%5Bstatus%5D", "APPROVED")
-                    .WithParam("include", "merchant", "offer")
+                    .WithParam("include", "merchant", "offer.category")
                     .UsingGet()
             )
             .RespondWith(
@@ -171,7 +197,7 @@ public class GetEarnedRewardsTest : BaseMockServerTest
             {
                 PageSize = 10,
                 FilterStatus = RewardedTransactionStatus.Approved,
-                Include = "merchant,offer",
+                Include = "merchant,offer.category",
             }
         );
         JsonAssert.AreEqual(response, mockResponse);

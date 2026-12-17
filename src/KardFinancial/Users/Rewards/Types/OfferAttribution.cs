@@ -30,6 +30,12 @@ public record OfferAttribution : IJsonOnDeserialized
     [JsonPropertyName("invalidationInterval")]
     public string? InvalidationInterval { get; set; }
 
+    /// <summary>
+    /// Date the user's attribution on this offer expires (UTC): the latest still-valid activation event plus `invalidationInterval`. Same value as the offer's `deactivationDate` attribute. Omitted when the offer is not activated, has no invalidation interval, or the user's events could not be loaded.
+    /// </summary>
+    [JsonPropertyName("deactivationDate")]
+    public DateTime? DeactivationDate { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 

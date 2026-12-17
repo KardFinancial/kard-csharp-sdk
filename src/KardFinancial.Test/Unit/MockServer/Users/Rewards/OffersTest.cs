@@ -237,7 +237,8 @@ public class OffersTest : BaseMockServerTest
                     "attribution": {
                       "isRequired": true,
                       "activationType": "ACTIVATE",
-                      "invalidationInterval": "P30D"
+                      "invalidationInterval": "P30D",
+                      "deactivationDate": "2024-12-31T14:03:11.000Z"
                     },
                     "expirationDate": "2025-03-17T05:00:00.000Z",
                     "isTargeted": false

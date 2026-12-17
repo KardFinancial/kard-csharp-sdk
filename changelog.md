@@ -1,3 +1,7 @@
+## 33.1.0 - 2026-12-17
+### Added
+* **`OfferAttribution.DeactivationDate`** — new optional `DateTime?` property representing the date a user's attribution on an offer expires (UTC); omitted when the offer is not activated, has no invalidation interval, or the user's events could not be loaded.
+
 ## 33.0.0 - 2026-12-17
 ### Breaking Changes
 * **`TransactionIncludedResource.Match<T>`** — now requires a new `onCategory` argument of type `Func<TransactionCategoryResource, T>`; add a handler for the `category` case to migrate.

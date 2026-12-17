@@ -28,7 +28,7 @@ public partial class KardClient : IKardClient
                 { "X-Fern-Language", "C#" },
                 { "X-Fern-SDK-Name", "KardFinancial" },
                 { "X-Fern-SDK-Version", Version.Current },
-                { "User-Agent", "KardFinancial/33.0.0" },
+                { "User-Agent", "KardFinancial/33.1.0" },
             }
         );
         foreach (var header in platformHeaders)

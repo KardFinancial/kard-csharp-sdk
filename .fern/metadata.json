@@ -11,10 +11,10 @@
     "base-exception-class-name": "KardException",
     "generate-mock-server-tests": true
   },
-  "originGitCommit": "23e5560093032e98380ee03e34b7fa5f764ec132",
+  "originGitCommit": "3e347dd559df21a088870d83e87e327a6e01e373",
   "originGitCommitIsDirty": true,
   "invokedBy": "ci",
   "requestedVersion": "AUTO",
   "ciProvider": "unknown",
-  "sdkVersion": "33.0.0"
+  "sdkVersion": "33.1.0"
 }

@@ -1,3 +1,7 @@
+## 32.1.1 - 2026-12-17
+* SDK regeneration
+* Unable to analyze changes with AI, incrementing PATCH version.
+
 ## 32.1.0 - 2026-12-16
 ### Added
 * **`FileType.PayableStatementFile`** — new file type value (`"payableStatementFile"`) for filtering and identifying payable statement files via the Files API.

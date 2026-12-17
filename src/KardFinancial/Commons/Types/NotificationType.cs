@@ -34,8 +34,6 @@ public readonly record struct NotificationType : IStringEnum
         Values.AttributionEventsFile
     );
 
-    public static readonly NotificationType UserTransferUpdate = new(Values.UserTransferUpdate);
-
     public NotificationType(string value)
     {
         Value = value;
@@ -149,7 +147,5 @@ public readonly record struct NotificationType : IStringEnum
         public const string PayoutReconciliationFile = "payoutReconciliationFile";
 
         public const string AttributionEventsFile = "attributionEventsFile";
-
-        public const string UserTransferUpdate = "userTransferUpdate";
     }
 }

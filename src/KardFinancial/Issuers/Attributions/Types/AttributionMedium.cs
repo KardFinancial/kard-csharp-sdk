@@ -20,6 +20,8 @@ public readonly record struct AttributionMedium : IStringEnum
 
     public static readonly AttributionMedium Push = new(Values.Push);
 
+    public static readonly AttributionMedium PreLogin = new(Values.PreLogin);
+
     public AttributionMedium(string value)
     {
         Value = value;
@@ -127,5 +129,7 @@ public readonly record struct AttributionMedium : IStringEnum
         public const string Cta = "CTA";
 
         public const string Push = "PUSH";
+
+        public const string PreLogin = "PRE_LOGIN";
     }
 }

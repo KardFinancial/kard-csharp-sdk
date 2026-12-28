@@ -2564,6 +2564,25 @@ await client.Users.Attributions.CreateAsync(
                 )
             ),
             new CreateAttributionRequestUnion(
+                new CreateAttributionRequestUnion.OfferAttribution(
+                    new OfferAttributionRequest
+                    {
+                        Attributes = new OfferAttributionAttributes
+                        {
+                            EntityId = "60e4ba1da31c5a22a144c078",
+                            EventCode = EventCode.Impression,
+                            Medium = OfferMedium.PreLogin,
+                            EventDate = new DateTime(2025, 01, 01, 00, 00, 00, 000),
+                            State = new AttributionState
+                            {
+                                Source = "rewards-landing-page",
+                                Channel = "mobile-app",
+                            },
+                        },
+                    }
+                )
+            ),
+            new CreateAttributionRequestUnion(
                 new CreateAttributionRequestUnion.NotificationAttribution(
                     new NotificationAttributionRequest
                     {

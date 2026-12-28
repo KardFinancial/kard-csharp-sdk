@@ -36,6 +36,22 @@ public record AttributionState : IJsonOnDeserialized
     [JsonPropertyName("slotId")]
     public string? SlotId { get; set; }
 
+    /// <summary>
+    /// Free text naming where the attribution event came from, such as a specific email
+    /// or a pre-login page. Included in your attribution event files
+    /// and returned in `state` when you list attributions.
+    /// </summary>
+    [JsonPropertyName("source")]
+    public string? Source { get; set; }
+
+    /// <summary>
+    /// Free text naming where the attribution event took place, such as your website or
+    /// your mobile app. Included in your attribution event files
+    /// and returned in `state` when you list attributions.
+    /// </summary>
+    [JsonPropertyName("channel")]
+    public string? Channel { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 

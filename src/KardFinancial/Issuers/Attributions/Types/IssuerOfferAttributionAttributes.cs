@@ -41,7 +41,7 @@ public record IssuerOfferAttributionAttributes : IJsonOnDeserialized
     public required DateTime CreatedAt { get; set; }
 
     /// <summary>
-    /// Placement context, present only when you sent it
+    /// Placement context, plus `source` and `channel`. Each field is present only when you sent it.
     /// </summary>
     [JsonPropertyName("state")]
     public AttributionState? State { get; set; }

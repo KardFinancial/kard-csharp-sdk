@@ -34,7 +34,9 @@ public class ListAttributionsTest : BaseMockServerTest
                         }
                       ],
                       "placementId": "placement-789",
-                      "slotId": "slot-1"
+                      "slotId": "slot-1",
+                      "source": "welcome-email",
+                      "channel": "mobile-app"
                     },
                     "createdAt": "2026-09-30T14:02:13.000Z"
                   },

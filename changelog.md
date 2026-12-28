@@ -1,3 +1,10 @@
+## 33.2.0 - 2026-12-28
+### Added
+* **`AttributionState.Source`** — new optional `string?` property for free-text identification of where an attribution event originated (e.g. a specific email or pre-login page); included in attribution event files and returned when listing attributions.
+* **`AttributionState.Channel`** — new optional `string?` property for free-text identification of where an attribution event took place (e.g. website or mobile app); included in attribution event files and returned when listing attributions.
+* **`AttributionMedium.PreLogin`** — new `"PRE_LOGIN"` enum value on `AttributionMedium`.
+* **`OfferMedium.PreLogin`** — new `"PRE_LOGIN"` enum value on `OfferMedium`.
+
 ## 33.1.0 - 2026-12-17
 ### Added
 * **`OfferAttribution.DeactivationDate`** — new optional `DateTime?` property representing the date a user's attribution on an offer expires (UTC); omitted when the offer is not activated, has no invalidation interval, or the user's events could not be loaded.

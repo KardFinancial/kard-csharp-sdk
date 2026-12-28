@@ -35,6 +35,19 @@ public class CreateTest : BaseMockServerTest
                   }
                 },
                 {
+                  "type": "offerAttribution",
+                  "attributes": {
+                    "entityId": "60e4ba1da31c5a22a144c078",
+                    "eventCode": "IMPRESSION",
+                    "medium": "PRE_LOGIN",
+                    "eventDate": "2025-01-01T00:00:00.000Z",
+                    "state": {
+                      "source": "rewards-landing-page",
+                      "channel": "mobile-app"
+                    }
+                  }
+                },
+                {
                   "type": "notificationAttribution",
                   "attributes": {
                     "entityId": "60e4ba1da31c5a22a144c076",
@@ -115,6 +128,29 @@ public class CreateTest : BaseMockServerTest
                                         null,
                                         DateTimeStyles.AdjustToUniversal
                                     ),
+                                },
+                            }
+                        )
+                    ),
+                    new CreateAttributionRequestUnion(
+                        new CreateAttributionRequestUnion.OfferAttribution(
+                            new OfferAttributionRequest
+                            {
+                                Attributes = new OfferAttributionAttributes
+                                {
+                                    EntityId = "60e4ba1da31c5a22a144c078",
+                                    EventCode = EventCode.Impression,
+                                    Medium = OfferMedium.PreLogin,
+                                    EventDate = DateTime.Parse(
+                                        "2025-01-01T00:00:00.000Z",
+                                        null,
+                                        DateTimeStyles.AdjustToUniversal
+                                    ),
+                                    State = new AttributionState
+                                    {
+                                        Source = "rewards-landing-page",
+                                        Channel = "mobile-app",
+                                    },
                                 },
                             }
                         )

@@ -1,3 +1,13 @@
+## 33.2.1 - 2026-12-29
+* chore: update CSharpier formatting cache
+* Refresh the CSharpier `.formattingCache` file to reflect the current
+* state of all generated source files. No public API surface, logic, or
+* behavior was changed.
+* Key changes:
+* Updated hash entries in `.formattingCache` for all SDK and test files
+* No source file content was modified
+* 🌿 Generated with Fern
+
 ## 33.2.0 - 2026-12-28
 ### Added
 * **`AttributionState.Source`** — new optional `string?` property for free-text identification of where an attribution event originated (e.g. a specific email or pre-login page); included in attribution event files and returned when listing attributions.
